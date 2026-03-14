@@ -1,0 +1,19 @@
+<main class="container-fluid d-flex p-0">
+    <!-- ONE sidebar: works as offcanvas on from xs to sm, normal from md -->
+    <div class="offcanvas offcanvas-start d-md-block" tabindex="-1" id="a-sidebar">
+        <div class="offcanvas-header d-md-none">
+            <h5 class="offcanvas-title">Hebrak</h5>
+            <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+
+        <div class="offcanvas-body p-0">
+            <ul class="nav flex-column p-2">
+                <li class="nav-item"><a routerLink="/mainLayout/home" class="nav-link fw-bold ">Home</a></li>
+                <li class="nav-item"><a [routerLink]="['/mainLayout','about']" class="nav-link fw-bold">About</a></li>
+                <li class="nav-item"><a [routerLink]="['/mainLayout','color-option']" class="nav-link fw-bold">Color-Option</a></li>
+                <li class="nav-item"><a href="#" class="nav-link fw-bold">Logout</a></li>
+            </ul>
+        </div>
+    </div>
+  </main>
+  

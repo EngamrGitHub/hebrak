@@ -1,0 +1,18 @@
+#a-sidebar.offcanvas {
+    max-width: 300px !important;
+    background-color: #62584e;
+}
+
+@media (min-width: 768px) {
+    #a-sidebar.offcanvas 
+    {
+        /* the default is transform: translateX(-100%); */
+        transform: none !important; 
+        /* default visibility: hidden*/
+        visibility: visible !important; 
+        /*default position: fixed*/
+        position: static !important;    
+        width: 200px;                   
+        min-height: 100vh;
+    }
+}

@@ -1,0 +1,13 @@
+<main class="container-fluid d-flex p-0">
+    <app-side-bar></app-side-bar>
+    <div class="col flex-column page-content">
+      <div class="layout-header d-flex align-items-center text-bg-dark p-10" style="font-family: cursive;">
+          <button class="btn btn-primary d-md-none me-10 fs-4 me-2"  type="button" data-bs-toggle="offcanvas" data-bs-target="#a-sidebar">☰</button>
+          <p class="p-0 m-0 fw-bold fs-4">Hebrak</p>
+      </div>
+      <div class="fluid-container p-10">
+          <router-outlet></router-outlet>
+      </div>    
+    </div>
+  </main>
+  
