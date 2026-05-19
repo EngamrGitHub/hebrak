@@ -24,6 +24,7 @@ export class CategoryComponent {
       return x+y;
     }
     
+    test(4,5)
   }
 
 }
