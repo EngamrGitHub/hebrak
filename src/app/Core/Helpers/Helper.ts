@@ -9,9 +9,10 @@ export class Helper {
         {
             console.error(`${operation} failed:`, error);
 
-            const response: OperationResult = {
+            const response = {
                 success: false,
-                message: error?.error?.message || 'Unexpected server error occurred'
+                message: error?.error?.message || 'Unexpected server error occurred',
+                data: null
             };
             return of(response as T);
         };

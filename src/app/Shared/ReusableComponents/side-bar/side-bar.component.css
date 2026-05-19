@@ -1,6 +1,6 @@
 #a-sidebar.offcanvas {
     max-width: 300px !important;
-    background-color: #62584e;
+    background-color: #343a40;
 }
 
 @media (min-width: 768px) {

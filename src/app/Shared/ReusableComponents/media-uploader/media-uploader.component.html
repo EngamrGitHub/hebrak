@@ -1,0 +1,37 @@
+<input #fileInput type="file" hidden [attr.accept]="accept" [multiple]="maxFiles > 1" [disabled]="isDisabled" (change)="onFileSelected($event)"/>
+
+<div class="custom-file-area" [class.disabled]="isDisabled" (click)="triggerFileInput(fileInput)">
+
+  <div class="row m-0 justify-content-center col-10 mx-auto">
+
+    <div *ngIf="media.length === 0" class="col-12 text-muted small text-center">No file selected</div>
+
+    <div *ngFor="let item of media; let i = index" class=" p-0 col-12 col-sm-7 col-md-10 col-lg-7 col-xl-5 mx-auto">
+
+      <div class="media-item d-flex mx-auto" >
+        <!-- IMAGE -->
+        <img *ngIf="item.type.startsWith('image/')" [src]="item.localUrl" class="media-preview" loading="lazy"/>
+
+        <!-- VIDEO -->
+        <video *ngIf="item.type.startsWith('video/')"  [src]="item.localUrl" class="media-preview" controls></video>
+
+        <div class="file-name-size mt-2 small">{{ item.name }} ({{ item.size }} KB) </div>
+
+        <button type="button" class="btn btn-sm btn-danger mt-2" [disabled]="isDisabled" (click)="$event.stopPropagation(); removeFile(i)">Remove</button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <button
+    *ngIf="media.length < maxFiles"
+    type="button"
+    class="btn btn-sm btn-outline-primary mt-3 w-100"
+    [disabled]="isDisabled"
+    (click)="$event.stopPropagation(); triggerFileInput(fileInput)"
+  >
+    Choose File
+  </button>
+
+</div>

@@ -1,0 +1,97 @@
+@if (!IsPageLoading) {
+
+
+    <div class="bg-white p-10 rounded-1 shadow-lg mb-25">
+        
+        <div class="card-title d-flex justify-content-between mt-3 mb-25 ">
+            <h3 class="d-flex align-items-center mb-0 fs-2">Products</h3>
+            <div class="me-2">
+                <a class="btn btn-outline-primary fs-5" routerLink="/mainLayout/AddProduct">Add+ </a>
+            </div>
+        </div>
+        
+        <hr class="mb-25">
+    
+        <div class="row">
+            <div class="col-12 col-sm-6 col-md-4">
+                <div class="input-group div-search">
+                    <input [(ngModel)]="PageParam.SearchText" (keyup)="applySearch($event)" type="text" class="form-control input-search" placeholder="Search" name="SearchText">
+                    <span (click)="searchIconClick()" class="input-group-text btn-search"><i class="bi bi-search"></i></span>
+                </div>
+            </div>
+        </div>
+        
+        
+    </div>
+    
+<!-- <table class="mudlike-table shadow-lg">
+        <thead class="table-light">
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (item of PaginationResult?.items; track $index) {
+            <tr>
+                <td data-label="Id">{{item.id}}</td>
+                <td data-label="Name">{{item.name}}</td>
+                <td data-label="Actions" class="action-cell">
+                    <a class="btn btn-outline-dark btn-sm" (click)="openEditModal(editModal, item)">Edit</a>
+                </td>
+            </tr>
+            
+        }
+        
+    </tbody>
+    <tfoot></tfoot>
+</table>
+
+@if (PaginationResult?.totalCount! > 0) {
+    <div class="d-flex justify-content-center justify-content-md-end mt-2 flex-wrap">
+    
+        <mat-paginator
+            class="w-100 w-md-auto"
+            [pageSizeOptions]="[1,4,8,10,15]"
+            [length]="PaginationResult?.totalCount"
+            [pageSize]="PaginationResult?.pageSize"
+            [pageIndex]="PaginationResult?.currentPage! - 1"
+            [showFirstLastButtons]="true"
+            (page)="onPageChange($event)">
+        </mat-paginator>
+    
+    </div>
+    }
+    
+    <ng-template #editModal let-modal>
+        <div class="modal-header">
+            <h2 class="modal-title">Edit Size-Option</h2>
+            <button class="btn-close" (click)="modal.dismiss()"></button>
+        </div>
+        <div class="modal-body">
+            <form [formGroup]="SizeOptionForm">
+                 <div class="row mt-20 p-2 mx-2 mb-3">
+      
+                <div class="form-group col-12 col-sm-12 mb-3">
+                    <label class="ms-1">Size-Name</label>
+                    <input class="form-control" type="text" formControlName="SizeOptionName" placeholder="Enter Size-Name" >
+
+                    <ng-container *ngIf="SizeOptionForm.controls.SizeOptionName.touched">
+                        <div *ngIf="SizeOptionForm.controls.SizeOptionName.hasError('required')" class="text-danger">name is required</div>
+                        <div *ngIf="SizeOptionForm.controls.SizeOptionName.hasError('isNotUnique')" class="text-danger">must be unique</div>
+                    </ng-container>
+
+                </div>
+      
+              </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-dark"    (click)="modal.dismiss()">Close</button>
+            <button class="btn btn-success" (click)="SaveEdit(modal)">Ok</button>
+        </div>
+    </ng-template> -->
+
+}
+    

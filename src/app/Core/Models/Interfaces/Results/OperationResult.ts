@@ -4,5 +4,5 @@ export interface OperationResult {
 }
 
 export interface OperationResultGeneric<T> extends OperationResult {
-    data: T;
+    data: T| null;
 }

@@ -4,31 +4,41 @@
     <div class="form-container bg-dark-subtle rounded pt-20">
           <h2 class="form-header position-absolute top-0 start-50 translate-middle m-0">Color-Option</h2>
     
-          <form action="" method="post">
+          <form [formGroup]="AddingColorOptionForm" method="post" (submit)="SubmitAddingColorOption()">
               
               <div class="row mt-20 p-2 mx-2">
       
                 <div class="form-group col-12 col-sm-12 mb-3">
                     <label class="ms-1">Color-Name</label>
-                    <input class="form-control" type="text" placeholder="Enter Color-Name" >
-                    <span class="text-danger ms-2">required</span>
+                    <input class="form-control" type="text" formControlName="ColorName" placeholder="Enter Color-Name" >
+
+                    <ng-container *ngIf="AddingColorOptionForm.controls.ColorName.touched">
+                        <div *ngIf="AddingColorOptionForm.controls.ColorName.hasError('required')" class="text-danger">name is required</div>
+                        <div *ngIf="AddingColorOptionForm.controls.ColorName.hasError('isNotUnique')" class="text-danger">must be unique</div>
+                    </ng-container>
+
                 </div>
       
-                <label class="ms-1">Contact Number <span class="text-danger">*</span></label>
 
-                <div class="input-group mb-3">
-                    <div class="input-group-prepend">
-                        <input type="color" class="h-100" style="cursor: pointer;" (input)="OnColorSelected($event)">
+                <div class="form-group col-12 col-sm-12 mb-3">
+                    <label class="ms-1">Hex Code</label>
+    
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <input type="color" class="h-100" style="cursor: pointer;" (input)="OnColorSelected($event)">
+                        </div>
+                        <input type="text" class="form-control form-control-color" placeholder="Select-Color" formControlName="ColorHexCode" [readOnly]="true">
                     </div>
-                    <input type="text" class="form-control form-control-color" [readOnly]="true" #ColorHexCodeInput>
-                    <div class="w-100 ms-2">
-                        <span class="text-danger">required</span>
-                    </div>
+                    <ng-container *ngIf="AddingColorOptionForm.controls.ColorHexCode.touched">
+                         <div *ngIf="AddingColorOptionForm.controls.ColorHexCode.hasError('required')" class="text-danger">hex code is required</div>
+                         <div *ngIf="AddingColorOptionForm.controls.ColorHexCode.hasError('invalidHexColor')" class="text-danger">wrong hex code</div>
+                     </ng-container>
+
                 </div>
                 
                 <div class="d-flex justify-content-start justify-content-sm-center">
-                    <button class="btn btn-success col-5 col-md-4 fs-5 me-auto me-sm-1" role="alert" type="button" id="checkBtn">Submit</button>
-                    <a class="btn btn-warning col-5 col-md-4 fs-5" role="alert"  routerLink="/mainLayout/color-option">Cancel</a>
+                    <button class="btn btn-success col-5 col-md-4 fs-5 me-auto me-sm-1" role="alert" type="submit" id="checkBtn">Submit</button>
+                    <a class="btn btn-warning col-5 col-md-4 fs-5" role="alert"  routerLink="/mainLayout/ColorOption">Cancel</a>
                 </div>
       
               </div>

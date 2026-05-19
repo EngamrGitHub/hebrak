@@ -1,0 +1,25 @@
+.canvas-holder{
+  max-width: 100% !important;
+
+}
+.canvas-container {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+}
+
+
+
+.canvas-holder {
+  width: min(90%, 1200px);
+  margin-inline: auto;
+
+  /* Responsive height */
+  height: clamp(280px, 65vh, 750px);
+
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+}

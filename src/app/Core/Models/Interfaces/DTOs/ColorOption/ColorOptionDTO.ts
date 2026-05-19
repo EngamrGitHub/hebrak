@@ -1,3 +1,4 @@
 export interface ColorOptionDTO{
-    name: string,
+    Name: string,
+    HexCode: string
 }

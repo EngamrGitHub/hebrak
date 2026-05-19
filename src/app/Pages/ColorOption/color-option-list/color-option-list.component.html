@@ -1,15 +1,17 @@
-    
-    <div class="bg-white p-10 rounded-1 shadow-lg mb-25">
+@if (!IsPageLoading) {
 
+
+    <div class="bg-white p-10 rounded-1 shadow-lg mb-25">
+        
         <div class="card-title d-flex justify-content-between mt-3 mb-25 ">
             <h3 class="d-flex align-items-center mb-0 fs-2">Colors-Options</h3>
             <div class="me-2">
-                <a class="btn btn-outline-primary fs-5" routerLink="/mainLayout/addColorOption">Add+ </a>
+                <a class="btn btn-outline-primary fs-5" routerLink="/mainLayout/AddColorOption">Add+ </a>
             </div>
         </div>
-
+        
         <hr class="mb-25">
-
+    
         <div class="row">
             <div class="col-12 col-sm-6 col-md-4">
                 <div class="input-group div-search">
@@ -18,12 +20,12 @@
                 </div>
             </div>
         </div>
-
-
+        
+        
     </div>
-
- <table class="mudlike-table shadow-lg">
-      <thead class="table-light">
+    
+    <table class="mudlike-table shadow-lg">
+        <thead class="table-light">
             <tr>
                 <th>Id</th>
                 <th>Name</th>
@@ -31,9 +33,9 @@
                 <th>Color</th>
                 <th>action</th>
             </tr>
-      </thead>
-      <tbody>
-        @for (item of PaginationResult?.items; track $index) {
+        </thead>
+        <tbody>
+            @for (item of PaginationResult?.items; track $index) {
             <tr>
                 <td data-label="Id">{{item.id}}</td>
                 <td data-label="Name">{{item.name}}</td>
@@ -43,15 +45,15 @@
                     <a class="btn btn-outline-dark btn-sm" (click)="openEditModal(editModal, item)">Edit</a>
                 </td>
             </tr>
-
-        }
             
-      </tbody>
-      <tfoot></tfoot>
-    </table>
+        }
+        
+    </tbody>
+    <tfoot></tfoot>
+</table>
 
-   @if (PaginationResult?.totalCount! > 0) {
-    <div class="d-flex justify-content-center justify-content-md-end mt-4 flex-wrap">
+@if (PaginationResult?.totalCount! > 0) {
+    <div class="d-flex justify-content-center justify-content-md-end mt-2 flex-wrap">
     
         <mat-paginator
             class="w-100 w-md-auto"
@@ -62,32 +64,56 @@
             [showFirstLastButtons]="true"
             (page)="onPageChange($event)">
         </mat-paginator>
-
+    
     </div>
+    }
+    
+    <ng-template #editModal let-modal>
+        <div class="modal-header">
+            <h2 class="modal-title">Edit Color-Option</h2>
+            <button class="btn-close" (click)="modal.dismiss()"></button>
+        </div>
+        <div class="modal-body">
+            <form [formGroup]="ColorOptionForm">
+                 <div class="row mt-20 p-2 mx-2 mb-3">
+      
+                <div class="form-group col-12 col-sm-12 mb-3">
+                    <label class="ms-1">Color-Name</label>
+                    <input class="form-control" type="text" formControlName="ColorName" placeholder="Enter Color-Name" >
+
+                    <ng-container *ngIf="ColorOptionForm.controls.ColorName.touched">
+                        <div *ngIf="ColorOptionForm.controls.ColorName.hasError('required')" class="text-danger">name is required</div>
+                        <div *ngIf="ColorOptionForm.controls.ColorName.hasError('isNotUnique')" class="text-danger">must be unique</div>
+                    </ng-container>
+
+                </div>
+      
+
+                <div class="form-group col-12 col-sm-12 mb-3">
+                    <label class="ms-1">Hex Code</label>
+    
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <input type="color" class="h-100" style="cursor: pointer;" (input)="OnColorSelected($event)"  [value]="ColorOptionForm.get('ColorHexCode')?.value">
+                        </div>
+                        <input type="text" class="form-control form-control-color" placeholder="Select-Color" formControlName="ColorHexCode" [readOnly]="true">
+                    </div>
+                    <ng-container *ngIf="ColorOptionForm.controls.ColorHexCode.touched">
+                         <div *ngIf="ColorOptionForm.controls.ColorHexCode.hasError('required')" class="text-danger">hex code is required</div>
+                         <div *ngIf="ColorOptionForm.controls.ColorHexCode.hasError('invalidHexColor')" class="text-danger">wrong hex code</div>
+                     </ng-container>
+
+                </div>
+                
+              </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-dark"    (click)="modal.dismiss()">Close</button>
+            <button class="btn btn-success" (click)="SaveEdit(modal)">Ok</button>
+        </div>
+    </ng-template>
+    
+
 }
     
-<ng-template #editModal let-modal>
-  <div class="modal-header">
-    <h2 class="modal-title">Edit Job</h2>
-    <button class="btn-close" (click)="modal.dismiss()"></button>
-  </div>
-
-  <div class="modal-body">
-      <form [formGroup]="ColorOptionForm">
-          <div class="mb-3">
-              <label class="form-label">Name</label>
-              <input formControlName="ColorName" class="form-control" />
-              <ng-container *ngIf="ColorOptionForm.controls.ColorName.touched">
-                        <div *ngIf="ColorOptionForm.controls.ColorName.hasError('required')" class="text-danger">name is required</div>
-                        <div *ngIf="ColorOptionForm.controls.ColorName.hasError('nameTaken')" class="text-danger">name must be unique</div>
-                </ng-container>
-          </div>
-      </form>
-  </div>
-
-  <div class="modal-footer">
-    <button class="btn btn-dark"    (click)="modal.dismiss()">Close</button>
-    <button class="btn btn-success" (click)="SaveEdit(modal)">Ok</button>
-  </div>
-
-</ng-template>

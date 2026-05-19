@@ -1,0 +1,68 @@
+.custom-file-area {
+  border: 2px dashed #ced4da;
+  border-radius: 10px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  min-height: 120px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.custom-file-area:hover {
+  border-color: #0d6efd;
+  background-color: #f1f6ff;
+}
+
+.custom-file-area.disabled {
+  background-color: #e9ecef;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.media-item {
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  height: 100%;
+  transition: transform 0.2s ease;
+}
+
+.media-item:hover {
+  transform: translateY(-2px);
+}
+
+.media-preview {
+  width: 100%;
+  max-height: 250px; /* CHANGED: replaces fixed height for better responsiveness */
+  height: auto; /* CHANGED: allows natural image scaling */
+  object-fit: contain; /* CHANGED: prevents cropping and shows full image */
+  border-radius: 8px;
+  aspect-ratio: 4 / 3; /* CHANGED: keeps preview area balanced across devices */
+}
+
+@media (min-width: 420px) and (max-width: 575px) {
+  .media-item {
+    width: 85%;
+  }
+}
+
+@media (max-width: 419px) {
+  .media-item {
+    width: 100%; /* CHANGED: ensures full width on very small screens */
+  }
+
+  .media-preview {
+    max-height: 200px; /* CHANGED: slightly smaller preview for mobile */
+  }
+}
+
+.file-name-size {
+  font-size: 12px;
+  word-break: break-word;
+  color: #555;
+}

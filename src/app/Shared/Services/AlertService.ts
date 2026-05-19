@@ -1,11 +1,14 @@
+import { SpinnerService } from './SpinnerService';
 import { Injectable } from '@angular/core';
 import Swal, { SweetAlertIcon, SweetAlertOptions } from 'sweetalert2';
+import { LineLoadingBarService } from './LineLoadingBarService';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AlertService {
 
+constructor(private lineloadingBar: LineLoadingBarService, private spinnerService: SpinnerService) {} 
   ShowSweetAlert(
     icon: SweetAlertIcon = 'info',
     title: string = '',
@@ -15,7 +18,8 @@ export class AlertService {
     showDenyButton: boolean = false,
     denyButtonText: string = '',
     confirmButtonColor: string = '#3085d6',
-    cancelButtonColor: string = '#d33'
+    cancelButtonColor: string = '#d33',
+    preConfirm?: () => Promise<any> | any   // 👈 add this
   ) {
 
     const options: SweetAlertOptions = {
@@ -36,4 +40,38 @@ export class AlertService {
 
     return Swal.fire(options);
   }
+
+  ShowLoadingOfSweatAlert(title: string = 'Loading...') {
+    Swal.fire({
+      title,
+      allowOutsideClick: false,
+      allowEscapeKey: false,
+      didOpen: () => {
+        Swal.showLoading(); // 🔥 spinner
+      }
+    });
+  }
+
+  CloseLoadingOfSweatAlert() {
+    Swal.close();
+  }
+
+  // ------------------
+
+  StartLineLoading() {
+    this.lineloadingBar.start();
+  }
+
+  CompleteLineLoading() {
+    this.lineloadingBar.complete();
+  }
+
+  ShowSpinner() {
+    this.spinnerService.Show();
+  }
+
+  HideSpinner() {
+    this.spinnerService.Hide();
+  }
+  
 }

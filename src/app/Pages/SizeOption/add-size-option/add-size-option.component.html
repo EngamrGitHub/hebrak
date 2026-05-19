@@ -1,0 +1,32 @@
+
+
+<div class="custom-container mt-50">
+    <div class="form-container bg-dark-subtle rounded pt-20">
+          <h2 class="form-header position-absolute top-0 start-50 translate-middle m-0">Color-Option</h2>
+    
+          <form [formGroup]="AddingSizeOptionForm" method="post" (submit)="SubmitAddingColorOption()">
+              
+              <div class="row mt-20 p-2 mx-2">
+      
+                <div class="form-group col-12 col-sm-12 mb-3">
+                    <label class="ms-1">Size-Name</label>
+                    <input class="form-control" type="text" formControlName="SizeOptionName" placeholder="Enter Size-Name" >
+
+                    <ng-container *ngIf="AddingSizeOptionForm.controls.SizeOptionName.touched">
+                        <div *ngIf="AddingSizeOptionForm.controls.SizeOptionName.hasError('required')" class="text-danger">name is required</div>
+                        <div *ngIf="AddingSizeOptionForm.controls.SizeOptionName.hasError('isNotUnique')" class="text-danger">must be unique</div>
+                    </ng-container>
+
+                </div>
+      
+                
+                <div class="d-flex justify-content-start justify-content-sm-center">
+                    <button class="btn btn-success col-5 col-md-4 fs-5 me-auto me-sm-1" role="alert" type="submit" id="checkBtn">Submit</button>
+                    <a class="btn btn-warning col-5 col-md-4 fs-5" role="alert"  routerLink="/mainLayout/SizeOption">Cancel</a>
+                </div>
+      
+              </div>
+      
+          </form>
+    </div>
+</div>

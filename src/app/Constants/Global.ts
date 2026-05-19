@@ -1,14 +1,28 @@
 export const Global = {
 
-    API_END_POINT_CONTROLLER:{
-        COLOR_OPTION: 'ColorOption/' 
+    API_CONTROLLER:{
+        COLOR_OPTION: 'ColorOption/',
+        SIZE_OPTION: 'SizeOption/',
+        PRODUCT: "Product/"
     },
 
-    API_END_POINT_METHOD: {
+    API_METHOD: {
+
         COLOR_OPTION:{
             GET_PAGED_LIST: 'GetPagedList',
-            
+            IS_NAME_UNIQUE: 'IsNameUnique'
+        },
+
+        SIZE_OPTION:{
+            GET_PAGED_LIST: 'GetPagedList',
+            IS_NAME_UNIQUE: 'IsNameUnique'
+        },
+
+        PRODUCT:{
+            GET_PAGED_LIST: 'GetPagedList',
+            IS_NAME_UNIQUE: 'IsNameUnique'
         }
+        
     }
 
 }

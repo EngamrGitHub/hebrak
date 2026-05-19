@@ -10,6 +10,7 @@ import { environment } from '../../../environments/environment.development';
 import { Global } from '../../Constants/Global';
 import { ColorOptionDTO } from '../Models/Interfaces/DTOs/ColorOption/ColorOptionDTO';
 import { Helper } from '../Helpers/Helper';
+import { AbstractControl, AsyncValidatorFn, ValidationErrors } from '@angular/forms';
 
 @Injectable({
     providedIn:'root'
@@ -17,32 +18,35 @@ import { Helper } from '../Helpers/Helper';
 
 export class ColorOptionService{
 
-    
     constructor(private http: HttpClient){}
 
     public GetPagedList(pageParam: PageParameters): Observable<OperationResultGeneric<PaginationResult<ColorOptionGetDTO>>>
     {
-        const url = `${environment.API_URL}${Global.API_END_POINT_CONTROLLER.COLOR_OPTION}${Global.API_END_POINT_METHOD.COLOR_OPTION.GET_PAGED_LIST}?${Helper.ToQueryString(pageParam)}`;
-
+        const url = `${environment.API_URL}${Global.API_CONTROLLER.COLOR_OPTION}${Global.API_METHOD.COLOR_OPTION.GET_PAGED_LIST}?${Helper.ToQueryString(pageParam)}`;
         return this.http.get<OperationResultGeneric<PaginationResult<ColorOptionGetDTO>>>(url)
          .pipe(catchError(Helper.HandleError<OperationResultGeneric<PaginationResult<ColorOptionGetDTO>>>("GetPagedList")));
     }
     
     public Add(colorOptionDTO: ColorOptionDTO): Observable<OperationResult> 
     {
-        const URL = `${environment.API_URL}${Global.API_END_POINT_CONTROLLER.COLOR_OPTION}`;
+        const URL = `${environment.API_URL}${Global.API_CONTROLLER.COLOR_OPTION}`;
         return this.http.post<OperationResult>(`${URL}`, colorOptionDTO)
           .pipe(catchError(Helper.HandleError<OperationResult>("Add")));
     }
 
-
     public Edit(id:number ,colorOptionDTO: ColorOptionDTO): Observable<OperationResult> 
     {
-        const URL = `${environment.API_URL}${Global.API_END_POINT_CONTROLLER.COLOR_OPTION}/${id}`;
+        const URL = `${environment.API_URL}${Global.API_CONTROLLER.COLOR_OPTION}${id}`;
         return this.http.put<OperationResult>(`${URL}`, colorOptionDTO)
-          .pipe(catchError(Helper.HandleError<OperationResult>("Add")));
+          .pipe(catchError(Helper.HandleError<OperationResult>("Edit")));
     }
 
+    public IsNameUnique(name: string, id: number|null = null): Observable< OperationResultGeneric<boolean> > 
+    {
+        const URL = `${environment.API_URL}${Global.API_CONTROLLER.COLOR_OPTION}${Global.API_METHOD.COLOR_OPTION.IS_NAME_UNIQUE}?name=${name}&id=${id}`;
+        return this.http.get<OperationResultGeneric<boolean>>(URL)
+          .pipe(catchError(Helper.HandleError<OperationResultGeneric<boolean>>("IsNameUnique")));
+    }
 
     
 }
