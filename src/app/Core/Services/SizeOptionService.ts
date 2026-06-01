@@ -7,8 +7,8 @@ import { catchError, map, Observable, of, throwError } from 'rxjs';
 import { environment } from '../../../environments/environment.development';
 import { Global } from '../../Constants/Global';
 import { Helper } from '../Helpers/Helper';
-import { SizeOptionGetDTO } from '../Models/Interfaces/DTOs/SizeOptionDTOs/SizeOptionGetDTO';
-import { SizeOptionDTO } from '../Models/Interfaces/DTOs/SizeOptionDTOs/SizeOptionDTO';
+import { SizeOptionGetDTO } from '../Models/Interfaces/DTOs/SizeOption/SizeOptionGetDTO';
+import { SizeOptionDTO } from '../Models/Interfaces/DTOs/SizeOption/SizeOptionDTO';
 
 @Injectable({
     providedIn:'root'

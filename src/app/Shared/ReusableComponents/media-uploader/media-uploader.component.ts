@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, forwardRef, Input } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR,ReactiveFormsModule} from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
 
 interface MediaItem {
   file?: File;
@@ -13,7 +14,7 @@ interface MediaItem {
 @Component({
   selector: 'media-uploader',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, TranslatePipe],
   templateUrl: './media-uploader.component.html',
   styleUrls: ['./media-uploader.component.css'],
   providers: [

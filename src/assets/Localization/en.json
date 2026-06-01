@@ -1,0 +1,26 @@
+{
+    "nameEn": "English name",
+    "nameAr": "Arabic name",
+    "add": "Add",
+    "enter": "Enter",
+    "mustBeUnique": "must be unique",
+    "name": "Name",
+    "isRequired":"is required",
+    "select": "Select",
+    "image": "image",
+    "remove": "remove",
+    "submit": "Submit",
+
+    "category": "Category",
+    "choose": "Choose",
+    "file": "File",
+
+    "englishNumbersSpacesOnly": "allows only English letters, numbers, and spaces",
+    "arabicNumbersSpacesOnly": "allows only Arabic letters, numbers, and spaces",
+
+    "imageDimensions": "width and height must be greater than 1600",
+    "allowedExtensions": "allowed extensions: png, jpg, jpeg, webp",
+    "noFileSelected": "No file selected"
+
+
+}

@@ -6,7 +6,7 @@ import { SizeOptionService } from '../../../Core/Services/SizeOptionService';
 import { AlertService } from '../../../Shared/Services/AlertService';
 import { catchError, map, Observable, of } from 'rxjs';
 import { ColorOptionDTO } from '../../../Core/Models/Interfaces/DTOs/ColorOption/ColorOptionDTO';
-import { SizeOptionDTO } from '../../../Core/Models/Interfaces/DTOs/SizeOptionDTOs/SizeOptionDTO';
+import { SizeOptionDTO } from '../../../Core/Models/Interfaces/DTOs/SizeOption/SizeOptionDTO';
 import { MediaUploaderComponent } from '../../../Shared/ReusableComponents/media-uploader/media-uploader.component';
 
 @Component({

@@ -1,0 +1,25 @@
+{
+    "nameEn": "الاسم بالإنجليزي",
+    "nameAr": "الإسم بالعربي",
+    "add": "إضافة",
+    "delete":"مسح",
+    "enter":"أدخل",
+    "mustBeUnique": "يجب أن يكون فريدًا",
+    "name":"الاسم",
+    "select": "اختر",
+    "image": "صورة",
+    "remove": "إزالة",
+
+    "category": "فئة المنتج",
+    "choose": "اختر",
+    "file": "ملف",
+    "submit": "إرسال",
+    
+    "isRequired":"مطلوب",
+    "imageDimensions": "العرض والارتفاع يجب أن يكونا أكبر من 1600",
+    "englishNumbersSpacesOnly": "يسمح فقط بالحروف الإنجليزية والأرقام والمسافات",
+    "allowedExtensions": "الامتدادات المسموح بها: png, jpg, jpeg, webp",
+    "arabicNumbersSpacesOnly": "يسمح فقط بالحروف العربية والأرقام والمسافات",
+    "noFileSelected": "لم يتم اختيار ملف"
+
+}

@@ -13,10 +13,11 @@ import { BaseLogic } from '../../../Shared/Base/BaseLogic';
 import { BehaviorSubject, catchError, map, Observable, of } from 'rxjs';
 import { ColorOptionDTO } from '../../../Core/Models/Interfaces/DTOs/ColorOption/ColorOptionDTO';
 import { CustomValidator } from '../../../Core/Validators/CustomValidators';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-color-option-list',
-  imports: [FormsModule, MatPaginatorModule, RouterLink, ReactiveFormsModule, CommonModule],
+  imports: [FormsModule, MatPaginatorModule, RouterLink, ReactiveFormsModule, CommonModule, TranslatePipe],
   templateUrl: './color-option-list.component.html',
   styleUrl: './color-option-list.component.css'
 })

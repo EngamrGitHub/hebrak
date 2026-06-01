@@ -1,4 +1,4 @@
-import { SizeOptionDTO } from '../../../Core/Models/Interfaces/DTOs/SizeOptionDTOs/SizeOptionDTO';
+import { SizeOptionDTO } from '../../../Core/Models/Interfaces/DTOs/SizeOption/SizeOptionDTO';
 import { PaginationResult } from './../../../Core/Models/Interfaces/Pagination/PaginationResult';
 import { PageParameters } from './../../../Core/Models/Interfaces/PagesParameters/PageParameters';
 import { AbstractControl, AsyncValidatorFn, FormControl, FormGroup, FormsModule, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
@@ -11,7 +11,7 @@ import { CommonModule } from '@angular/common';
 import { BaseLogic } from '../../../Shared/Base/BaseLogic';
 import { BehaviorSubject, catchError, map, Observable, of } from 'rxjs';
 import { CustomValidator } from '../../../Core/Validators/CustomValidators';
-import { SizeOptionGetDTO } from '../../../Core/Models/Interfaces/DTOs/SizeOptionDTOs/SizeOptionGetDTO';
+import { SizeOptionGetDTO } from '../../../Core/Models/Interfaces/DTOs/SizeOption/SizeOptionGetDTO';
 import { SizeOptionService } from '../../../Core/Services/SizeOptionService';
 
 @Component({

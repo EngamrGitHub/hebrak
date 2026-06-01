@@ -4,7 +4,7 @@
 
   <div class="row m-0 justify-content-center col-10 mx-auto">
 
-    <div *ngIf="media.length === 0" class="col-12 text-muted small text-center">No file selected</div>
+    <div *ngIf="media.length === 0" class="col-12 text-muted small text-center">{{"noFileSelected" | translate}}</div>
 
     <div *ngFor="let item of media; let i = index" class=" p-0 col-12 col-sm-7 col-md-10 col-lg-7 col-xl-5 mx-auto">
 
@@ -17,7 +17,7 @@
 
         <div class="file-name-size mt-2 small">{{ item.name }} ({{ item.size }} KB) </div>
 
-        <button type="button" class="btn btn-sm btn-danger mt-2" [disabled]="isDisabled" (click)="$event.stopPropagation(); removeFile(i)">Remove</button>
+        <button type="button" class="btn btn-sm btn-danger mt-2" [disabled]="isDisabled" (click)="$event.stopPropagation(); removeFile(i)">{{"remove"| translate}}</button>
       </div>
 
     </div>
@@ -31,7 +31,7 @@
     [disabled]="isDisabled"
     (click)="$event.stopPropagation(); triggerFileInput(fileInput)"
   >
-    Choose File
+    {{"choose" | translate}} {{"file"| translate}}
   </button>
 
 </div>

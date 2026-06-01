@@ -1,1 +1,52 @@
-<p>category works!</p>
+
+<div class="custom-container">
+
+    <mat-accordion>
+    
+        <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false" [expanded]="true">
+            <mat-expansion-panel-header>
+                <mat-panel-title class="fs-2 my-2">{{"add" | translate}} {{"category" | translate}}</mat-panel-title>
+            </mat-expansion-panel-header>
+
+            <form [formGroup]="form" method="post" (submit)="Submit()">
+                <div class="row">
+                    <div class="form-group col-12 col-md-6 mb-3">
+                        <label class="ms-2">{{"nameEn" | translate}}</label>
+                        <input class="form-control" type="text" formControlName="name">
+                        <ng-container *ngIf="form.controls.name.touched">
+                            <span *ngIf="form.controls.name.hasError('required')" class="text-danger ms-2">{{"enter" | translate}} {{"name" | translate}}</span>
+                            <span *ngIf="form.controls.name.hasError('invalidEnglish')" class="text-danger ms-2">{{"englishNumbersSpacesOnly"| translate}}</span>
+                            <span *ngIf="form.controls.name.hasError('nameIsNotUnique')" class="text-danger" ms-2>{{"name" | translate}} {{"mustBeUnique" | translate}}</span>
+                        </ng-container>
+                    </div>
+    
+                    <div class="form-group col-12 col-md-6 mb-3">
+                        <label class="ms-2">{{"nameAr" | translate}}</label>
+                        <input class="form-control" type="text" formControlName="nameAr">
+                         <ng-container *ngIf="form.controls.nameAr.touched">
+                            <span *ngIf="form.controls.nameAr.hasError('required')" class="text-danger ms-2">{{"enter" | translate}} {{"name" | translate}}</span>
+                            <span *ngIf="form.controls.nameAr.hasError('invalidArabic')" class="text-danger ms-2">{{"arabicNumbersSpacesOnly" | translate}}</span>
+                        </ng-container>
+                    </div>
+
+                    <div class="form-group col-12">
+                        <label class="ms-2">{{"category" | translate}} {{"image" | translate}} </label>
+
+                        <media-uploader [maxFiles]="1" formControlName="media"></media-uploader>
+                        <ng-container *ngIf="form.controls.media.touched">
+                            <span *ngIf="form.controls.media.hasError('required')" class="text-danger ms-2">{{"select" | translate}} {{"image"| translate}}</span>
+                            <span *ngIf="form.controls.media.hasError('invalidImageSize')" class="text-danger ms-2">{{"imageDimensions"| translate}}</span>
+                            <span *ngIf="form.controls.media.hasError('invalidExtension')" class="text-danger ms-2">{{"allowedExtensions" | translate}}</span>
+                        </ng-container>
+                    </div>
+
+                    <div class="d-flex justify-content-center mt-4">
+                        <button type="submit" class="btn submit-btn px-5 py-2 fw-bold">{{"submit" | translate}}</button>
+                    </div>
+
+                </div>
+            </form>
+        </mat-expansion-panel>
+    </mat-accordion>
+
+</div>

@@ -41,11 +41,12 @@ constructor(private lineloadingBar: LineLoadingBarService, private spinnerServic
     return Swal.fire(options);
   }
 
-  ShowLoadingOfSweatAlert(title: string = 'Loading...') {
+  ShowLoadingOfSweatAlert(title: string = 'Loading...',  showCancelButton: boolean = false) {
     Swal.fire({
       title,
       allowOutsideClick: false,
       allowEscapeKey: false,
+      showCancelButton: showCancelButton,
       didOpen: () => {
         Swal.showLoading(); // 🔥 spinner
       }
