@@ -1,26 +1,49 @@
 {
+    "id": "Id",
+    "name": "Name",
     "nameEn": "English name",
     "nameAr": "Arabic name",
+    "createdDate":"Created Date",
+    "category": "Category",
+    "categories": "Categories",
+
+
     "add": "Add",
     "enter": "Enter",
-    "mustBeUnique": "must be unique",
-    "name": "Name",
-    "isRequired":"is required",
     "select": "Select",
-    "image": "image",
-    "remove": "remove",
-    "submit": "Submit",
-
-    "category": "Category",
+    "remove": "Remove",
+    "delete":"Delete",
+    "show": "Show",
     "choose": "Choose",
-    "file": "File",
+    "submit": "Submit",
+    "actions": "Actions",
+    "cancel":"Cancel",
+    "edit":"Edit",
+    "save":"Save",
+    "all": "All",
+     "search":"Search",
 
+    
+    "sucessOperation":"Success Operation",
+    "image": "image",
+    "file": "File",
+    
+    "isRequired":"is required",
+    "mustBeUnique": "must be unique",
     "englishNumbersSpacesOnly": "allows only English letters, numbers, and spaces",
     "arabicNumbersSpacesOnly": "allows only Arabic letters, numbers, and spaces",
-
     "imageDimensions": "width and height must be greater than 1600",
     "allowedExtensions": "allowed extensions: png, jpg, jpeg, webp",
-    "noFileSelected": "No file selected"
+    "noFileSelected": "No file selected",
 
+
+
+    "paginator": {
+    "itemsPerPage": "Items per page",
+    "nextPage": "Next page",
+    "previousPage": "Previous page",
+    "firstPage": "First page",
+    "lastPage": "Last page"
+  }
 
 }

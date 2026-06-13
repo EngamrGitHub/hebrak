@@ -9,6 +9,7 @@ interface MediaItem {
   type: string;
   name: string;
   size: number;
+  
 }
 
 @Component({

@@ -53,7 +53,7 @@ constructor(private lineloadingBar: LineLoadingBarService, private spinnerServic
     });
   }
 
-  CloseLoadingOfSweatAlert() {
+  CloseSweatAlert() {
     Swal.close();
   }
 
@@ -73,6 +73,14 @@ constructor(private lineloadingBar: LineLoadingBarService, private spinnerServic
 
   HideSpinner() {
     this.spinnerService.Hide();
+  }
+
+  IsSweatAlertLoading(): boolean{
+    return Swal.isLoading();
+  }
+
+  IsSpinnerLoading():boolean{
+    return this.spinnerService.IsLoading();
   }
   
 }

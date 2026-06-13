@@ -1,22 +1,35 @@
-<main class="container-fluid d-flex p-0">
-    <!-- ONE sidebar: works as offcanvas on from xs to sm, normal from md -->
-    <div class="offcanvas offcanvas-start d-md-block" tabindex="-1" id="a-sidebar">
-        <div class="offcanvas-header d-md-none">
-            <h5 class="offcanvas-title">Hebrak</h5>
-            <button class="btn-close" data-bs-dismiss="offcanvas"></button>
-        </div>
+<div class="sidebar">
 
-        <div class="offcanvas-body p-0">
-            <ul class="nav flex-column p-2">
-                <li class="nav-item"><a routerLink="/mainLayout/Product" class="nav-link fw-bold ">Product</a></li>
-
-                <li class="nav-item"><a [routerLink]="['/mainLayout','about']" class="nav-link fw-bold">About</a></li>
-                <li class="nav-item"><a [routerLink]="['/mainLayout','ColorOption']" class="nav-link fw-bold">Color-Option</a></li>
-                <li class="nav-item"><a [routerLink]="['/mainLayout','SizeOption']" class="nav-link fw-bold">Size-Option</a></li>
-                <li class="nav-item"><a [routerLink]="['/mainLayout','category']" class="nav-link fw-bold">Category</a></li>
-                <li class="nav-item"><a href="#" class="nav-link fw-bold">Logout</a></li>
-            </ul>
-        </div>
+    <div class="sidebar-logo">
+        <img src="../../../../assets/images/Logos/2_gold_light_177x80.PNG" class="logo-image"> 
     </div>
-  </main>
-  
+
+  <ul class="nav flex-column">
+
+    <li class="nav-item fw-bold">
+      <a routerLink="/mainLayout/Product" routerLinkActive="active-link" class="nav-link">Product</a>
+    </li>
+
+    <li class="nav-item fw-bold">
+      <a [routerLink]="['/mainLayout', 'about']" routerLinkActive="active-link" class="nav-link">About</a>
+    </li>
+
+    <li class="nav-item fw-bold">
+      <a [routerLink]="['/mainLayout', 'ColorOption']" routerLinkActive="active-link" class="nav-link">Color Option</a>
+    </li>
+
+    <li class="nav-item fw-bold">
+      <a [routerLink]="['/mainLayout', 'SizeOption']" routerLinkActive="active-link" class="nav-link">Size Option</a>
+    </li>
+
+    <li class="nav-item fw-bold">
+      <a [routerLink]="['/mainLayout', 'category']" routerLinkActive="active-link" class="nav-link">Category</a>
+    </li>
+
+    <li class="nav-item mt-auto fw-bold">
+        <a href="#" class="nav-link text-danger">Logout</a>
+    </li>
+
+  </ul>
+
+</div>

@@ -1,25 +1,49 @@
 {
+    "id": "المعرف",
+    "name":"الاسم",
     "nameEn": "الاسم بالإنجليزي",
     "nameAr": "الإسم بالعربي",
+    "createdDate":"تاريخ الإنشاء",
+    "category": "فئة المنتج",
+    "categories": "فئات المنتج",
+
+
+    
     "add": "إضافة",
     "delete":"مسح",
     "enter":"أدخل",
-    "mustBeUnique": "يجب أن يكون فريدًا",
-    "name":"الاسم",
     "select": "اختر",
-    "image": "صورة",
     "remove": "إزالة",
-
-    "category": "فئة المنتج",
+    "show": "عرض",
     "choose": "اختر",
-    "file": "ملف",
     "submit": "إرسال",
+    "actions": "الإجراءات",
+    "cancel":"إالغاء",
+    "edit":"تعديل",
+    "sucessOperation": "تمت العملية بنجاح",
+    "save":"حفظ",
+    "all": "كل",
+    "search":"بحث",
+
+
+    "file": "ملف",
+    "image": "صورة",
     
+    
+    "mustBeUnique": "يجب أن يكون فريدًا",
     "isRequired":"مطلوب",
     "imageDimensions": "العرض والارتفاع يجب أن يكونا أكبر من 1600",
     "englishNumbersSpacesOnly": "يسمح فقط بالحروف الإنجليزية والأرقام والمسافات",
     "allowedExtensions": "الامتدادات المسموح بها: png, jpg, jpeg, webp",
     "arabicNumbersSpacesOnly": "يسمح فقط بالحروف العربية والأرقام والمسافات",
-    "noFileSelected": "لم يتم اختيار ملف"
+    "noFileSelected": "لم يتم اختيار ملف",
 
+
+    "paginator": {
+        "itemsPerPage": "عدد العناصر قي الصفحة",
+        "nextPage": "الصفحة التالية",
+        "previousPage": "الصفحة السابقة",
+        "firstPage": "الصفحة الأولى",
+        "lastPage": "الصفحة الأخيرة"
+    }
 }

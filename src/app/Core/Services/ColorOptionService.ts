@@ -2,7 +2,7 @@ import { OperationResult, OperationResultGeneric } from '../Models/Interfaces/Re
 import { HttpClient } from '@angular/common/http';
 import { Constructor } from '../../../../node_modules/@angular/cdk/schematics/update-tool/migration';
 import { Injectable } from "@angular/core";
-import { PageParameters } from '../Models/Interfaces/PagesParameters/PageParameters';
+import { IPageParameters } from '../Models/Interfaces/PagesParameters/IPageParameters';
 import { PaginationResult } from '../Models/Interfaces/Pagination/PaginationResult';
 import { ColorOptionGetDTO } from '../Models/Interfaces/DTOs/ColorOption/ColorOptionGetDTO';
 import { catchError, map, Observable, of, throwError } from 'rxjs';
@@ -20,7 +20,7 @@ export class ColorOptionService{
 
     constructor(private http: HttpClient){}
 
-    public GetPagedList(pageParam: PageParameters): Observable<OperationResultGeneric<PaginationResult<ColorOptionGetDTO>>>
+    public GetPagedList(pageParam: IPageParameters): Observable<OperationResultGeneric<PaginationResult<ColorOptionGetDTO>>>
     {
         const url = `${environment.API_URL}${Global.API_CONTROLLER.COLOR_OPTION}${Global.API_METHOD.COLOR_OPTION.GET_PAGED_LIST}?${Helper.ToQueryString(pageParam)}`;
         return this.http.get<OperationResultGeneric<PaginationResult<ColorOptionGetDTO>>>(url)

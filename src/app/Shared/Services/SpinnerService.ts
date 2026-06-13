@@ -17,4 +17,8 @@ export class SpinnerService {
   Hide() {
     this.visibleSubject.next(false);
   }
+
+  IsLoading(): boolean {
+    return this.visibleSubject.value;
+  }
 }

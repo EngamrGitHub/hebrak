@@ -1,8 +1,6 @@
-export interface PageParameters {
+export interface IPageParameters {
 
     SearchText: string | null;
     PageNumber:number | null ;
     PageSize: number | null;
-    FromDate: Date | null;
-    ToDate: Date | null;
 }

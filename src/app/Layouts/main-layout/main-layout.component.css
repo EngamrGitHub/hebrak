@@ -1,0 +1,47 @@
+:host {
+  
+  --header-height: 65px;  /* not used*/
+  --header-vertical-padding: 10px;
+  --header-horizontal-padding: 5px;
+  --header-logo-height: 45px;
+}
+
+
+.layout-container {
+  height: 100vh;
+}
+
+.layout-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #e0e0e0;
+  padding-block: var(--header-vertical-padding);
+  padding-inline: var(--header-horizontal-padding);
+  height: calc(var(--header-logo-height) + (var(--header-vertical-padding)*2))
+}
+
+
+.header-logo {
+    /* width: 120px; */
+    height: 55px;
+  /* width: auto; */
+  object-fit: contain;
+  display: block;
+}
+
+.layout-content {
+  padding: 1rem;
+}
+
+mat-sidenav {
+  width: 260px !important;
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.mat-drawer-transition .mat-drawer-content {
+  transition-duration: 250ms !important;
+}
+

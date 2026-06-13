@@ -3,7 +3,7 @@ import { HttpClient } from "@angular/common/http";
 import { Observable, catchError } from "rxjs";
 
 import { OperationResult, OperationResultGeneric } from "../Models/Interfaces/Results/OperationResult";
-import { PageParameters } from "../Models/Interfaces/PagesParameters/PageParameters";
+import { IPageParameters } from "../Models/Interfaces/PagesParameters/IPageParameters";
 import { PaginationResult } from "../Models/Interfaces/Pagination/PaginationResult";
 
 import { environment } from "../../../environments/environment.development";
@@ -21,7 +21,7 @@ export class ProductService {
 
   // ✅ Get paginated list of products
   public GetPagedList(
-    pageParam: PageParameters
+    pageParam: IPageParameters
   ): Observable<OperationResultGeneric<PaginationResult<ProductGetDTO>>> {
 
     const url = `${environment.API_URL}${Global.API_CONTROLLER.PRODUCT}${Global.API_METHOD.PRODUCT.GET_PAGED_LIST}?${Helper.ToQueryString(pageParam)}`;

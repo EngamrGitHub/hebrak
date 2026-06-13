@@ -8,7 +8,7 @@ import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { BaseLogic } from '../../../Shared/Base/BaseLogic';
 import { AlertService } from '../../../Shared/Services/AlertService';
 
-import { PageParameters } from '../../../Core/Models/Interfaces/PagesParameters/PageParameters';
+import { IPageParameters } from '../../../Core/Models/Interfaces/PagesParameters/IPageParameters';
 import { PaginationResult } from '../../../Core/Models/Interfaces/Pagination/PaginationResult';
 import { ProductGetDTO } from '../../../Core/Models/Interfaces/DTOs/Product/ProductGetDTO';
 import { ProductService } from '../../../Core/Services/ProductService';
@@ -23,7 +23,7 @@ import { ProductDTO } from '../../../Core/Models/Interfaces/DTOs/Product/Product
 })
 export class ProductListComponent extends BaseLogic implements OnInit {
 
-  PageParam: PageParameters;
+  PageParam: IPageParameters;
   PaginationResult: PaginationResult<ProductGetDTO> | null = null;
 
   SelectedProductId!: number;
@@ -46,8 +46,6 @@ export class ProductListComponent extends BaseLogic implements OnInit {
     this.PageParam = {
       PageSize: 4,
       PageNumber: 1,
-      FromDate: null,
-      ToDate: null,
       SearchText: null
     };
   }
@@ -166,7 +164,7 @@ export class ProductListComponent extends BaseLogic implements OnInit {
               this.alertService.ShowSweetAlert('error', 'Error', 'failed to edit');
             }
 
-            this.alertService.CloseLoadingOfSweatAlert();
+            this.alertService.CloseSweatAlert();
           }
         });
 

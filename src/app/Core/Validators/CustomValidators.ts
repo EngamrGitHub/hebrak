@@ -87,7 +87,7 @@ export class CustomValidator {
     }
 
 
-    // english and 
+    // english , space and numbers 
     static EnglishSpaceAndNumbersOnly(): ValidatorFn {
         return (control: AbstractControl): ValidationErrors | null => {
 
@@ -107,6 +107,28 @@ export class CustomValidator {
             };
         };
     }
+
+    static EnglishNumbersSpacesOnly(): ValidatorFn {
+        return (control: AbstractControl): ValidationErrors | null => {
+
+            if (!control.value) {
+                return null;
+            }
+
+            // English letters + numbers + spaces
+            const regex = /^[A-Za-z0-9 ]+$/;
+
+            if (regex.test(control.value)) {
+                return null;
+            }
+
+            return {
+                invalidEnglish: true
+            };
+        };
+    }
+
+
 
 
     // allow only underscore, hyphen, open parenthesis , close parenthesis, space

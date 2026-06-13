@@ -22,3 +22,47 @@
     opacity: 0.7;
     cursor: not-allowed;
 }
+
+
+.search-container {
+    display: flex;
+    align-items: stretch;
+
+    border: 1px solid #ced4da;
+    border-radius: .375rem;
+    overflow: hidden;
+}
+
+.search-container:focus-within {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 .25rem rgba(13, 110, 253, .25);
+}
+
+.search-select {
+    width: 130px;
+    border: none;
+    border-inline-end: 1px solid #ced4da;
+    padding: 0 .75rem;
+    background: #f8f9fa;
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+.search-input:focus,
+.search-select:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.search-btn {
+    width: 45px;
+    border: none;
+    border-inline-start: 1px solid #ced4da;
+    background: #e0e0e0;
+    cursor: pointer;
+}

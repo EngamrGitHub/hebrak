@@ -8,6 +8,8 @@ import { HttpErrorInterceptor } from './Core/Interceptors/HttpErrorInterceptor';
 
 import { provideTranslateService, TranslateLoader,  TranslateModule } from '@ngx-translate/core';
 import { provideTranslateHttpLoader, TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { MatPaginatorIntl } from '@angular/material/paginator';
+import { CustomPaginatorIntl } from './Shared/Services/CustomPaginatorIntl';
 
 
 
@@ -22,6 +24,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withFetch(), withInterceptorsFromDi()),
     
     {  provide: HTTP_INTERCEPTORS, useClass: HttpErrorInterceptor, multi: true },
+    { provide: MatPaginatorIntl, useClass: CustomPaginatorIntl },
 
     //---
     

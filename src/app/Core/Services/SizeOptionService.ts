@@ -1,7 +1,7 @@
 import { OperationResult, OperationResultGeneric } from '../Models/Interfaces/Results/OperationResult';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from "@angular/core";
-import { PageParameters } from '../Models/Interfaces/PagesParameters/PageParameters';
+import { IPageParameters } from '../Models/Interfaces/PagesParameters/IPageParameters';
 import { PaginationResult } from '../Models/Interfaces/Pagination/PaginationResult';
 import { catchError, map, Observable, of, throwError } from 'rxjs';
 import { environment } from '../../../environments/environment.development';
@@ -18,7 +18,7 @@ export class SizeOptionService{
 
     constructor(private http: HttpClient){}
 
-    public GetPagedList(pageParam: PageParameters): Observable<OperationResultGeneric<PaginationResult<SizeOptionGetDTO>>>
+    public GetPagedList(pageParam: IPageParameters): Observable<OperationResultGeneric<PaginationResult<SizeOptionGetDTO>>>
     {
         const url = `${environment.API_URL}${Global.API_CONTROLLER.SIZE_OPTION}${Global.API_METHOD.SIZE_OPTION.GET_PAGED_LIST}?${Helper.ToQueryString(pageParam)}`;
         return this.http.get<OperationResultGeneric<PaginationResult<SizeOptionGetDTO>>>(url)

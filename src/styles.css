@@ -1,6 +1,6 @@
 /* You can add global styles to this file, and also import other style files */
 body{
-    background-image: url('assets/images/background.png');
+    /* background-image: url('assets/images/background.png') !important; */
     background-repeat: repeat;
     background-size: contain;
 }

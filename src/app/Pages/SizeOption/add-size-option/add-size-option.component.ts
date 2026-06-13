@@ -66,7 +66,7 @@ export class AddSizeOptionComponent {
         this.sizeOptionService.Add(sizeOptionDTO).subscribe({
           next:(outcome)=>{
             if(outcome.success){
-              this.alertService.CloseLoadingOfSweatAlert();
+              this.alertService.CloseSweatAlert();
               this.router.navigate(['/mainLayout', 'SizeOption'])
             }else{
               this.alertService.ShowSweetAlert('error','error', 'failed to add');

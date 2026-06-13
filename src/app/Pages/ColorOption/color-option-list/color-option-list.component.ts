@@ -1,6 +1,6 @@
 import { PaginationResult } from './../../../Core/Models/Interfaces/Pagination/PaginationResult';
 import { ColorOptionService } from './../../../Core/Services/ColorOptionService';
-import { PageParameters } from './../../../Core/Models/Interfaces/PagesParameters/PageParameters';
+import { IPageParameters } from '../../../Core/Models/Interfaces/PagesParameters/IPageParameters';
 import { AbstractControl, AsyncValidatorFn, FormControl, FormGroup, FormsModule, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { ColorOptionGetDTO } from '../../../Core/Models/Interfaces/DTOs/ColorOption/ColorOptionGetDTO';
 import { Component, ElementRef, OnInit, TemplateRef, ViewChild } from '@angular/core';
@@ -24,7 +24,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 export class ColorOptionListComponent extends BaseLogic  implements OnInit {
 
-  PageParam: PageParameters;
+  PageParam: IPageParameters;
   PaginationResult: PaginationResult<ColorOptionGetDTO> |null = null
   SelectedColorOptionId!: number
 
@@ -48,8 +48,6 @@ export class ColorOptionListComponent extends BaseLogic  implements OnInit {
     this.PageParam= {
       PageSize:4,
       PageNumber:1,
-      FromDate:null,
-      ToDate: null,
       SearchText:null,
     };
   }
@@ -90,9 +88,7 @@ export class ColorOptionListComponent extends BaseLogic  implements OnInit {
         else
           this.AlertService.ShowSweetAlert('error','Error',result.message!)
       },
-      complete:()=>{
-        console.log("end");
-      }
+     
     })
     
   }
@@ -146,7 +142,7 @@ export class ColorOptionListComponent extends BaseLogic  implements OnInit {
                 }else{
                   this.AlertService.ShowSweetAlert('error','error','failed to edit');
                 }
-                this.AlertService.CloseLoadingOfSweatAlert();
+                this.AlertService.CloseSweatAlert();
               }
           })
         }

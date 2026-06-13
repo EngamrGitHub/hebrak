@@ -1,18 +1,41 @@
-#a-sidebar.offcanvas {
-    max-width: 300px !important;
-    background-color: #343a40;
+.sidebar {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #3f3f3f;
+  color: white;
 }
 
-@media (min-width: 768px) {
-    #a-sidebar.offcanvas 
-    {
-        /* the default is transform: translateX(-100%); */
-        transform: none !important; 
-        /* default visibility: hidden*/
-        visibility: visible !important; 
-        /*default position: fixed*/
-        position: static !important;    
-        width: 200px;                   
-        min-height: 100vh;
-    }
+.sidebar-logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 1rem;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  text-align: center;
+}
+
+.sidebar-logo img{
+  height: 65px;
+  object-fit: contain;
+}
+.nav {
+  padding: 1rem;
+  gap: .5rem;
+}
+
+.nav-link {
+  color: rgba(255,255,255,.8);
+  border-radius: .5rem;
+  padding: .40rem 1rem;
+  transition: .2s;
+}
+
+.nav-link:hover {
+  background: rgba(255,255,255,.1);
+  color: white;
+}
+
+.active-link {
+  background: #0d6efd;
+  color: white !important;
 }

@@ -1,6 +1,6 @@
 import { SizeOptionDTO } from '../../../Core/Models/Interfaces/DTOs/SizeOption/SizeOptionDTO';
 import { PaginationResult } from './../../../Core/Models/Interfaces/Pagination/PaginationResult';
-import { PageParameters } from './../../../Core/Models/Interfaces/PagesParameters/PageParameters';
+import { IPageParameters } from '../../../Core/Models/Interfaces/PagesParameters/IPageParameters';
 import { AbstractControl, AsyncValidatorFn, FormControl, FormGroup, FormsModule, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { Component, ElementRef, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { AlertService } from '../../../Shared/Services/AlertService';
@@ -22,7 +22,7 @@ import { SizeOptionService } from '../../../Core/Services/SizeOptionService';
 })
 export class SizeOptionListComponent extends BaseLogic  implements OnInit {
 
-  PageParam: PageParameters;
+  PageParam: IPageParameters;
   PaginationResult: PaginationResult<SizeOptionGetDTO> |null = null
   SelectedSizeOptionId!: number
 
@@ -45,8 +45,6 @@ export class SizeOptionListComponent extends BaseLogic  implements OnInit {
     this.PageParam= {
       PageSize:4,
       PageNumber:1,
-      FromDate:null,
-      ToDate: null,
       SearchText:null,
     };
   }
@@ -138,7 +136,7 @@ export class SizeOptionListComponent extends BaseLogic  implements OnInit {
                   }else{
                     this.AlertService.ShowSweetAlert('error','error','failed to edit');
                   }
-                  this.AlertService.CloseLoadingOfSweatAlert();
+                  this.AlertService.CloseSweatAlert();
 
                 }
             })

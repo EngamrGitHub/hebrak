@@ -68,7 +68,7 @@ export class AddProductComponent {
                 this.productService.Add(productDTO).subscribe({
                   next:(outcome)=>{
                     if(outcome.success){
-                      this.alertService.CloseLoadingOfSweatAlert();
+                      this.alertService.CloseSweatAlert();
                       this.alertService.ShowSweetAlert('info','success', 'added successfully')
                       // this.router.navigate(['/mainLayout', 'SizeOption'])
                     }else{

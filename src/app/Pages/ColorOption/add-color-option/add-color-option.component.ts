@@ -79,7 +79,7 @@ export class AddColorOptionComponent {
         this.colorOptionService.Add(colorOptionDTO).subscribe({
           next:(outcome)=>{
             if(outcome.success){
-              this.alertService.CloseLoadingOfSweatAlert();
+              this.alertService.CloseSweatAlert();
               this.router.navigate(['/mainLayout', 'ColorOption'])
             }else{
               this.alertService.ShowSweetAlert('error','error', 'failed to add');
