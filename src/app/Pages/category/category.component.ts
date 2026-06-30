@@ -93,7 +93,7 @@ export class CategoryComponent extends BaseLogic implements OnInit {
 
       return this.categoryService.IsNameArUnique(control.value, this.SelectedCategory?.id)
         .pipe(
-          map(result => (result.success ? null : { nameArIsNotUnique: true })),
+          map(result => (result.data ? null : { nameArIsNotUnique: true })),
           catchError(() => of(null))
         );
     };

@@ -1,0 +1,13 @@
+select {
+    display: none;
+}
+
+
+html[dir="rtl"] .ts-wrapper.single .ts-control::after {
+    right: auto;
+    left: 12px;
+}
+
+html[dir="rtl"] .ts-wrapper:not(.form-control, .form-select).single .ts-control {
+    background-position: left 0.75rem center !important;
+}

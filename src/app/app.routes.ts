@@ -50,7 +50,12 @@ export const routes: Routes = [
             {
                 path:'category',
                 loadComponent: () => import('./Pages/category/category.component').then(m => m.CategoryComponent),
+            },
+            {
+                path:'variant',
+                loadComponent: () => import('./Pages/variant/variant.component').then(m => m.VariantComponent),
             }
+
         ]
     },
 ];

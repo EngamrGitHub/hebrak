@@ -37,6 +37,8 @@
               "src/css/custom-layout.css",
               "src/css/form-elements.css",
               "src/css/tables.css",
+              "node_modules/tom-select/dist/css/tom-select.css",
+              "src/css/tom-select.bootstrap5.css",
               "src/styles.css"
             ],
             "scripts": [
@@ -83,7 +85,10 @@
               "buildTarget": "Hebrak:build:development"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "development",
+          "options": {
+            "port": 5555
+          }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n"

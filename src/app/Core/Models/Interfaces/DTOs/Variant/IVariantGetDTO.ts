@@ -4,5 +4,8 @@ export interface IVariantGetDTO{
     name: string;
     nameAr: string;
     categoryId: number;
+    categoryName: string;
+    categoryNameAr: string;
     createdAt: Date;
+
 }

@@ -1,1 +1,152 @@
-<p>variant works!</p>
+<div class="custom-container">
+
+    <!-- <mat-accordion>
+
+        <mat-expansion-panel (opened)="true" (closed)="false" [expanded]="true" >
+            <mat-expansion-panel-header>
+                <mat-panel-title class="fs-2 my-2">{{"add" | translate}} {{"variant" | translate}}</mat-panel-title>
+            </mat-expansion-panel-header>
+
+
+            
+          
+
+         </mat-expansion-panel>
+
+
+
+    </mat-accordion> -->
+
+
+            
+
+      <form [formGroup]="form"  method="post" (submit)="Submit()">
+            <div class="row">
+
+
+                 <div class="form-group col-12 col-md-4 mb-3">
+                    <label class="ms-2">{{"nameEn" | translate}}</label>
+                    <input class="form-control" type="text" formControlName="name">
+                    <ng-container *ngIf="form.controls.name.touched">
+                        <span *ngIf="form.controls.name.hasError('required')" class="text-danger ms-2">{{"enter" | translate}} {{"name" | translate}}</span>
+                        <span *ngIf="form.controls.name.hasError('invalidEnglish')" class="text-danger ms-2">{{"englishNumbersSpacesOnly"| translate}}</span>
+                        <span *ngIf="form.controls.name.hasError('nameIsNotUnique')" class="text-danger ms-2">{{"name" | translate}} {{"mustBeUnique" | translate}}</span>
+                    </ng-container>
+                </div>
+    
+                <div class="form-group col-12 col-md-4 mb-3">
+                    <label class="ms-2">{{"nameAr" | translate}}</label>
+                    <input class="form-control" type="text" formControlName="nameAr">
+                    <ng-container *ngIf="form.controls.nameAr.touched">
+                        <span *ngIf="form.controls.nameAr.hasError('required')" class="text-danger ms-2">{{"enter" | translate}} {{"name" | translate}}</span>
+                        <span *ngIf="form.controls.nameAr.hasError('invalidArabic')" class="text-danger ms-2">{{"arabicNumbersSpacesOnly" | translate}}</span>
+                        <span *ngIf="form.controls.nameAr.hasError('nameArIsNotUnique')" class="text-danger ms-2">{{"name" | translate}} {{"mustBeUnique" | translate}}</span>
+                    </ng-container>
+                </div>
+
+
+                <div class="form-group col-12  col-md-4 mb-3">
+                    <label class="ms-1">{{"choose" | translate}} {{"category" | translate}}</label>
+                    <select #CategorySelect class="form-control" formControlName="categoryId"></select>
+                    <ng-container *ngIf="form.controls.categoryId.touched">
+                        <span *ngIf="form.controls.categoryId.hasError('required')" class="text-danger ms-2">{{"select" | translate}} {{"category" | translate}}</span>
+                    </ng-container>
+
+                </div>
+
+
+                  <div class="form-group col-12  col-md-4 mb-3">
+                    <app-tom-select formControlName="categoryId" [options]="CategoryOptions" [plugins]="['dropdown_input']"></app-tom-select>
+                  </div>
+
+                <div class="d-flex justify-content-center gap-2 mt-4">
+
+                    @if(!IsEditMode){
+                        <button type="submit" class="btn submit-btn px-5 py-2 fw-bold" [disabled]="IsSubmittingDataLoading">
+                            {{"submit" | translate}}
+                        </button>
+                    }
+
+                    @if(IsEditMode){
+
+                        @if (EnableFormEditing==false) {
+                            <button type="button" class="btn btn-success px-5 py-2" (click)="EnableEditing()">
+                                {{"edit" | translate}}
+                            </button>
+                        }@else{
+                            <button type="button" class="btn btn-success px-5 py-2" (click)="Edit()">
+                                {{"save" | translate}}
+                            </button>
+                        }
+
+                        <button type="button" class="btn btn-danger px-5 py-2" (click)="CancelEdit()">
+                            {{"cancel" | translate}}
+                        </button>
+                    }
+                </div>
+
+
+            </div>
+        </form>
+
+
+
+    <div class="p-10 my-4" style="background-color: #e0e0e0; border-radius: 10px;">
+    <h2 class="text-center fw-bold text-black mb-0">
+            {{"all" | translate}} {{"variants" | translate}}
+        </h2>    
+        
+    </div>
+
+
+    <table class="mudlike-table shadow-sm mb-25">
+        <thead class="table-light">
+            <tr>
+                <th>{{"id" | translate}}</th>
+                <th>{{"nameEn" | translate}}</th>
+                <th>{{"nameAr" | translate}}</th>
+                <th>{{"category" | translate}}</th>
+                <th>{{"category" | translate}}</th>
+
+                <th>{{"createdDate" | translate}}</th>
+                <th>{{"show" | translate}}</th>
+                <th>{{"delete" | translate}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (item of PaginationResult?.items; track $index) {
+            <tr>
+                <td [attr.data-label] ="'id' | translate">{{item.id}}</td>
+                <td [attr.data-label]="'nameEn' | translate">{{item.name}}</td>
+                <td [attr.data-label]="'nameAr' | translate">{{item.nameAr}}</td>
+                <td [attr.data-label]="'category' | translate">{{item.categoryName}}</td>
+                <td [attr.data-label]="'category' | translate">{{item.categoryNameAr}}</td>
+                <td [attr.data-label]="'createdDate' | translate">{{ item.createdAt | date:'yyyy-MM-dd hh:mm:ss a' }}</td>
+                <td [attr.data-label]="'show' | translate"><i class="bi bi-eye p-1 rounded-1 text-light bg-primary" style="cursor: pointer;"  (click)="View(item)"></i></td>
+                <td [attr.data-label]="'delete' | translate"><i class="bi bi-trash p-1 rounded-1" style="color: white; cursor: pointer; background-color: #f02337;"></i></td>
+            </tr>
+            
+        }
+        
+        </tbody>
+        <tfoot></tfoot>
+    </table>
+
+
+    @if (PaginationResult?.totalCount! > 0) {
+        <mat-paginator style="background-color: #e0e0e0; border-radius: 10px;"
+        
+            class="w-100 w-md-auto"
+            [pageSizeOptions]="[1,4,8,10,15]"
+            [length]="PaginationResult?.totalCount"
+            [pageSize]="PaginationResult?.pageSize"
+            [pageIndex]="PaginationResult?.currentPage! - 1"
+            [showFirstLastButtons]="true"
+            (page)="onPageChange($event)">
+        </mat-paginator>
+        
+    }
+
+
+
+</div>
