@@ -240,11 +240,12 @@ async View(item: ICategoryGetDTO) {
     this.GetPagedList()
   }
 
-  applySearch(event: KeyboardEvent){
+   applySearch(event: KeyboardEvent){
     if(event.key=== "Enter"){
       this.IsPageLoading = true;
       this.AlertService.ShowSpinner();
-      this.GetPagedList()
+       this.GetPagedList();
+       
     }
   }
 

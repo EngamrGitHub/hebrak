@@ -9,6 +9,7 @@ import { ICategoryGetDTO } from "../Models/Interfaces/DTOs/Category/ICategoryGet
 import { Helper } from "../Helpers/Helper";
 import { IVariantGetDTO } from "../Models/Interfaces/DTOs/Variant/IVariantGetDTO";
 import { IVariantDTO } from "../Models/Interfaces/DTOs/Variant/IVariantDTO";
+import { IVariantDropdownDTO } from "../Models/Interfaces/DTOs/Variant/IVariantDropdownDTO";
 
 
 @Injectable({
@@ -22,8 +23,10 @@ export class VariantService {
     private EditURL = this.BaseUrl + 'Variant';
     private IsNameUniqueURL = this.BaseUrl + 'Variant/IsNameUnique';
     private IsNameArUniqueURL = this.BaseUrl + 'Variant/IsNameArUnique';
-    private GetPagedListURL = this.BaseUrl + "Variant/GetPagedList"
-       
+    private GetPagedListURL = this.BaseUrl + "Variant/GetPagedList";
+    private GetAllForDropdownURL = this.BaseUrl + "Variant/Dropdown";
+
+
     constructor(private http: HttpClient){}
 
 
@@ -47,13 +50,27 @@ export class VariantService {
     }
 
 
-       public Add(varinatDTO: IVariantDTO): Observable<OperationResult>
-       {
-        
-            const URL = this.AddURL;
-            return this.http.post<OperationResult>(URL, varinatDTO)
-       }
+    public Add(varinatDTO: IVariantDTO): Observable<OperationResult>
+    {
+    
+        const URL = this.AddURL;
+        return this.http.post<OperationResult>(URL, varinatDTO)
+    }
 
+
+
+    public Edit(id:number, varinatDTO: IVariantDTO): Observable<OperationResult>
+    {
+        const URL = this.EditURL + `/${id}`;
+        return this.http.put<OperationResult>(URL, varinatDTO)
+    }
+
+
+    public GetAllForDropdown(): Observable<OperationResultGeneric<IVariantDropdownDTO[]>>
+    {   
+        const url = `${this.GetAllForDropdownURL}`;
+        return this.http.get<OperationResultGeneric<IVariantDropdownDTO[]>>(url);
+    }
 
 
 }

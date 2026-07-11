@@ -6,8 +6,11 @@
     "createdDate":"Created Date",
     "category": "Category",
     "categories": "Categories",
+    "categoryAr":"Category In Arabic",
     "variant": "Variant",
     "variants": "Variants",
+    "product":"Product",
+    "products":"Products",
 
 
     "add": "Add",
@@ -34,10 +37,21 @@
     "mustBeUnique": "must be unique",
     "englishNumbersSpacesOnly": "allows only English letters, numbers, and spaces",
     "arabicNumbersSpacesOnly": "allows only Arabic letters, numbers, and spaces",
-    "imageDimensions": "width and height must be greater than 1600",
+    "imageDimensions": "width and height must be greater than 1600px",
     "allowedExtensions": "allowed extensions: png, jpg, jpeg, webp",
     "noFileSelected": "No file selected",
 
+
+    "error": "Error",
+    "warning": "Warning",
+    "info": "Info",
+
+    
+    "networkError": "Network error. Please check your internet connection.",
+    "unauthorizedError": "User is not logged in.",
+    "forbiddenError": "User is not allowed to access this resource.",
+    "validationErrors": "Validation error occurred.",
+    "notFoundError": "The url is not found.",
 
 
     "paginator": {

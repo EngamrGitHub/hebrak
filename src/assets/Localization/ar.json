@@ -4,11 +4,14 @@
     "nameEn": "الاسم بالإنجليزي",
     "nameAr": "الإسم بالعربي",
     "createdDate":"تاريخ الإنشاء",
+    "updatedDate":"تاريخ التحديث",
     "category": "فئة المنتج",
     "categories": "فئات المنتج",
+    "categoryAr":"فئة المنتج عربي",
     "variant": "نوع المنتج",
     "variants": "أنواع المنتج",
-
+    "product":"المنتج",
+    "products":"المنتجات",
 
     
     "add": "إضافة",
@@ -19,26 +22,39 @@
     "show": "عرض",
     "choose": "اختر",
     "submit": "إرسال",
-    "actions": "الإجراءات",
     "cancel":"إالغاء",
     "edit":"تعديل",
-    "sucessOperation": "تمت العملية بنجاح",
     "save":"حفظ",
-    "all": "كل",
     "search":"بحث",
-
+    
+    "actions": "الإجراءات",
+    "all": "كل",
+    "حسناً": "حسناً",
 
     "file": "ملف",
     "image": "صورة",
     
+    "sucessOperation": "تمت العملية بنجاح",
     
     "mustBeUnique": "يجب أن يكون فريدًا",
     "isRequired":"مطلوب",
-    "imageDimensions": "العرض والارتفاع يجب أن يكونا أكبر من 1600",
+    "imageDimensions": "العرض والارتفاع يجب أن يكونا على الاقل  1600px",
     "englishNumbersSpacesOnly": "يسمح فقط بالحروف الإنجليزية والأرقام والمسافات",
     "allowedExtensions": "الامتدادات المسموح بها: png, jpg, jpeg, webp",
     "arabicNumbersSpacesOnly": "يسمح فقط بالحروف العربية والأرقام والمسافات",
     "noFileSelected": "لم يتم اختيار ملف",
+
+
+    "error": "خطأ",
+    "warning": "تحذير",
+    "info": "معلومات",
+    
+
+    "networkError": "خطأ في الشبكة يرجى التحقق من اتصالك بالانترنت",
+    "unauthorizedError": "المستخدم لم يقوم بتسجيل الدخول",
+    "forbiddenError": "المستخدم غير مسموح له بالوصول",
+    "validationErrors": "خطأ أثناء التحكم من صحة البيانات",
+    "notFoundError": "الرابط المطلوب غير متوفر حاليًا",
 
 
     "paginator": {

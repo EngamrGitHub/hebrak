@@ -45,5 +45,4 @@ export class LanguageService {
     const next = current === 'ar' ? 'en' : 'ar';
     this.setLanguage(next);
   }
-
 }

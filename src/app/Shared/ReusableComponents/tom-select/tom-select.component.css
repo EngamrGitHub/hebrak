@@ -1,4 +1,10 @@
-select {
+
+div#tom-select-ts-control.ts-control {
+    padding-right: 0.75rem !important;
+}
+
+
+select#tom-select {
     display: none;
 }
 

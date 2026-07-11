@@ -35,13 +35,10 @@ export const routes: Routes = [
 
             {
                 path: 'Product',
-                loadComponent:()=> import('./Pages/Product/product-list/product-list.component').then(x=>x.ProductListComponent)
+                loadComponent:()=> import('./Pages/product/product.component').then(x=>x.ProductComponent)
             },
 
-            {
-                path: 'AddProduct',
-                loadComponent:()=> import('./Pages/Product/add-product/add-product.component').then(x=>x.AddProductComponent)
-            },
+           
 
             {
                 path:'about',

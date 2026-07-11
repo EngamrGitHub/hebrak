@@ -1,0 +1,140 @@
+<div class="custom-container">
+
+    <form [formGroup]="form"  method="post" (submit)="Submit()">
+        <div class="card  w-100">
+            <h2 class="card-header">Add Product</h2>
+            <div class="row card-body">
+                <div class="form-group col-12 col-md-4 mb-3">
+                    <label class="ms-2">{{"nameEn" | translate}}</label>
+                    <input class="form-control" type="text" formControlName="name">
+                    <ng-container *ngIf="form.controls.name.touched">
+                        <span *ngIf="form.controls.name.hasError('required')" class="text-danger ms-2">{{"enter" | translate}} {{"name" | translate}}</span>
+                        <span *ngIf="form.controls.name.hasError('invalidEnglish')" class="text-danger ms-2">{{"englishNumbersSpacesOnly"| translate}}</span>
+                        <span *ngIf="form.controls.name.hasError('nameIsNotUnique')" class="text-danger ms-2">{{"name" | translate}} {{"mustBeUnique" | translate}}</span>
+                    </ng-container>
+                </div>
+    
+                <div class="form-group col-12 col-md-4 mb-3">
+                    <label class="ms-2">{{"nameAr" | translate}}</label>
+                    <input class="form-control" type="text" formControlName="nameAr">
+                    <ng-container *ngIf="form.controls.nameAr.touched">
+                        <span *ngIf="form.controls.nameAr.hasError('required')" class="text-danger ms-2">{{"enter" | translate}} {{"name" | translate}}</span>
+                        <span *ngIf="form.controls.nameAr.hasError('invalidArabic')" class="text-danger ms-2">{{"arabicNumbersSpacesOnly" | translate}}</span>
+                        <span *ngIf="form.controls.nameAr.hasError('nameArIsNotUnique')" class="text-danger ms-2">{{"name" | translate}} {{"mustBeUnique" | translate}}</span>
+                    </ng-container>
+                </div>
+    
+                <div class="form-group col-12  col-md-4 mb-3">
+                    <label class="ms-1">{{"choose" | translate}} {{"variant" | translate}}</label>
+                    <app-tom-select formControlName="variantId" [options]="VariantOptions" [plugins]="['dropdown_input']"></app-tom-select>
+                    <ng-container *ngIf="form.controls.variantId.touched">
+                        <span *ngIf="form.controls.variantId.hasError('required')" class="text-danger ms-2">{{"select" | translate}} {{"variant" | translate}}</span>
+                    </ng-container>
+                </div>
+    
+                
+            </div>
+            <div class=" card-footer d-flex justify-content-center gap-2 mt-4">
+
+                @if(!IsEditMode){
+                    <button type="submit" class="btn submit-btn px-5 py-2 fw-bold" [disabled]="IsSubmittingDataLoading">
+                        {{"submit" | translate}}
+                    </button>
+                }
+
+                @if(IsEditMode){
+
+                    @if (EnableFormEditing==false) {
+                        <button type="button" class="btn btn-success px-5 py-2" (click)="EnableEditing()">
+                            {{"edit" | translate}}
+                        </button>
+                    }@else{
+                        <button type="button" class="btn btn-success px-5 py-2" (click)="Edit()">
+                            {{"save" | translate}}
+                        </button>
+                    }
+
+                    <button type="button" class="btn btn-danger px-5 py-2" (click)="CancelEdit()">
+                        {{"cancel" | translate}}
+                    </button>
+                }
+            </div>
+
+
+        </div>
+    </form>
+
+
+
+    <div class="p-10 my-4" style="background-color: #e0e0e0; border-radius: 10px;">
+        <h2 class="text-center fw-bold text-black mb-0">
+            {{"all" | translate}} {{"products" | translate}}
+        </h2>    
+    </div>
+
+    <div class="search-container col-12 col-sm-8 col-md-7 col-lg-6 mb-20">
+        <select (change)="SearchTypeChanged()" class="search-select" [(ngModel)]="PageParam.ProductSearchType" >
+           @for (item of SearchTypes; track $index) {
+                <option [value]="item.Value">{{item.Text | translate}}</option>
+            }
+        </select>
+
+        <input [(ngModel)]="PageParam.SearchText" (keyup)="ApplySearch($event)" type="text" class="form-control rounded-0" placeholder='{{"search" | translate}}'>
+
+        <button type="button" class="search-btn text-muted" (click)="SearchIconClick()">
+            <i class="bi bi-search"></i>
+        </button>
+    </div>
+
+
+    <table class="mudlike-table shadow-sm mb-25">
+        <thead class="table-light">
+            <tr>
+                <th>{{"id" | translate}}</th>
+                <th>{{"nameEn" | translate}}</th>
+                <th>{{"nameAr" | translate}}</th>
+                <th>{{"variant" | translate}}</th>
+                <th>{{"variant" | translate}}</th>
+
+                <th>{{"createdDate" | translate}}</th>
+                <th>{{"show" | translate}}</th>
+                <th>{{"delete" | translate}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (item of PaginationResult?.items; track item.id) {
+            <tr>
+                <td [attr.data-label] ="'id' | translate">{{item.id}}</td>
+                <td [attr.data-label]="'nameEn' | translate">{{item.name}}</td>
+                <td [attr.data-label]="'nameAr' | translate">{{item.nameAr}}</td>
+                <td [attr.data-label]="'variant' | translate">{{item.variantName}}</td>
+                <td [attr.data-label]="'variant' | translate">{{item.variantNameAr}}</td>
+                <td [attr.data-label]="'createdDate' | translate">{{ item.createdAt | date:'yyyy-MM-dd hh:mm:ss a' }}</td>
+                <td [attr.data-label]="'show' | translate"><i class="bi bi-eye p-1 rounded-1 text-light bg-primary" style="cursor: pointer;"  (click)="View(item)"></i></td>
+                <td [attr.data-label]="'delete' | translate"><i class="bi bi-trash p-1 rounded-1" style="color: white; cursor: pointer; background-color: #f02337;"></i></td>
+            </tr>
+            
+        }
+        
+        </tbody>
+        <tfoot></tfoot>
+    </table>
+
+
+    @if (PaginationResult?.totalCount! > 0) {
+        <mat-paginator style="background-color: #e0e0e0; border-radius: 10px;"
+        
+            class="w-100 w-md-auto"
+            [pageSizeOptions]="[1,4,8,10,15]"
+            [length]="PaginationResult?.totalCount"
+            [pageSize]="PaginationResult?.pageSize"
+            [pageIndex]="PaginationResult?.currentPage! - 1"
+            [showFirstLastButtons]="true"
+            (page)="onPageChange($event)">
+        </mat-paginator>
+        
+    }
+
+
+
+</div>

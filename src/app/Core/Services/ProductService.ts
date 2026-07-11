@@ -1,86 +1,66 @@
-import { Injectable } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
-import { Observable, catchError } from "rxjs";
-
+import { Injectable } from "@angular/core";
+import { environment } from "../../../environments/environment.development";
 import { OperationResult, OperationResultGeneric } from "../Models/Interfaces/Results/OperationResult";
+import { Observable } from "rxjs";
 import { IPageParameters } from "../Models/Interfaces/PagesParameters/IPageParameters";
 import { PaginationResult } from "../Models/Interfaces/Pagination/PaginationResult";
-
-import { environment } from "../../../environments/environment.development";
-import { Global } from "../../Constants/Global";
 import { Helper } from "../Helpers/Helper";
-import { ProductGetDTO } from "../Models/Interfaces/DTOs/Product/ProductGetDTO";
-import { ProductDTO } from "../Models/Interfaces/DTOs/Product/Product";
+import { IProductDTO } from "../Models/Interfaces/DTOs/Product/IProductDTO";
+import { IProductGetDTO } from "../Models/Interfaces/DTOs/Product/IProductGetDTO";
+
 
 @Injectable({
-  providedIn: 'root'
+    providedIn:'root'
 })
+
 export class ProductService {
 
-  constructor(private http: HttpClient) {}
+    private BaseUrl =  environment.API_URL;
+    private AddURL = this.BaseUrl + 'Product';
+    private EditURL = this.BaseUrl + 'Product';
+    private IsNameUniqueURL = this.BaseUrl + 'Product/IsNameUnique';
+    private IsNameArUniqueURL = this.BaseUrl + 'Product/IsNameArUnique';
+    private GetPagedListURL = this.BaseUrl + "Product/GetPagedList"
+       
+    constructor(private http: HttpClient){}
 
-  // ✅ Get paginated list of products
-  public GetPagedList(
-    pageParam: IPageParameters
-  ): Observable<OperationResultGeneric<PaginationResult<ProductGetDTO>>> {
 
-    const url = `${environment.API_URL}${Global.API_CONTROLLER.PRODUCT}${Global.API_METHOD.PRODUCT.GET_PAGED_LIST}?${Helper.ToQueryString(pageParam)}`;
-
-    return this.http
-      .get<OperationResultGeneric<PaginationResult<ProductGetDTO>>>(url)
-      .pipe(
-        catchError(
-          Helper.HandleError<OperationResultGeneric<PaginationResult<ProductGetDTO>>>("GetPagedList")
-        )
-      );
-  }
-
-  // ✅ Add a new product (supports file upload)
-  public Add(productDTO: ProductDTO): Observable<OperationResult> {
-    const url = `${environment.API_URL}${Global.API_CONTROLLER.PRODUCT}`;
-
-    const formData = new FormData();
-    formData.append("Name", productDTO.Name);
-    formData.append("Image", productDTO.Image as File);
-
-    return this.http.post<OperationResult>(url, formData).pipe(
-      catchError(Helper.HandleError<OperationResult>("Add"))
-    );
-  }
-
-  // ✅ Edit an existing product
-  public Edit(id: number, productDTO: ProductDTO): Observable<OperationResult> {
-    const url = `${environment.API_URL}${Global.API_CONTROLLER.PRODUCT}${id}`;
-
-    const formData = new FormData();
-    formData.append("Name", productDTO.Name);
-
-    // Append image only if provided
-    if (productDTO.Image) {
-      formData.append("Image", productDTO.Image);
+    public IsNameUnique(name: string, id: number|null = null): Observable<OperationResultGeneric<boolean>>
+    {
+        let URL = this.IsNameUniqueURL+`?name=${name}&id=${id}`;
+        return this.http.get<OperationResultGeneric<boolean>>(URL);
     }
 
-    return this.http
-      .put<OperationResult>(url, formData)
-      .pipe(
-        catchError(Helper.HandleError<OperationResult>("Edit"))
-      );
-  }
+    public IsNameArUnique(name: string, id: number|null = null): Observable<OperationResultGeneric<boolean>>
+    {
+        let URL = this.IsNameArUniqueURL+`?name=${name}&id=${id}`
+        return this.http.get<OperationResultGeneric<boolean>>(URL);
+    }
+     
 
-  // ✅ Check if product name is unique
-  public IsNameUnique(
-    name: string,
-    id: number | null = null
-  ): Observable<OperationResultGeneric<boolean>> {
+    public GetPagedList(pageParam: IPageParameters): Observable<OperationResultGeneric<PaginationResult<IProductGetDTO>>>
+    {
+        const url = `${this.GetPagedListURL}?${Helper.ToQueryString(pageParam)}`;
+        return this.http.get<OperationResultGeneric<PaginationResult<IProductGetDTO>>>(url)
+    }
 
-    const url = `${environment.API_URL}${Global.API_CONTROLLER.PRODUCT}${Global.API_METHOD.PRODUCT.IS_NAME_UNIQUE}?name=${name}&id=${id}`;
 
-    return this.http
-      .get<OperationResultGeneric<boolean>>(url)
-      .pipe(
-        catchError(
-          Helper.HandleError<OperationResultGeneric<boolean>>("IsNameUnique")
-        )
-      );
-  }
+    public Add(productDTO: IProductDTO): Observable<OperationResult>
+    {
+    
+        const URL = this.AddURL;
+        return this.http.post<OperationResult>(URL, productDTO)
+    }
+
+
+
+    public Edit(id:number, productDTO: IProductDTO): Observable<OperationResult>
+    {
+        const URL = this.EditURL + `/${id}`;
+        return this.http.put<OperationResult>(URL, productDTO)
+    }
+
+
 }
+
