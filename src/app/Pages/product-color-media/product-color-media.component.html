@@ -1,0 +1,76 @@
+<div class="container-fluid p-4">
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <h4 class="m-0">Product Color Media Management</h4>
+    </div>
+    <div class="card-body">
+
+      <!-- Form Section -->
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="row g-3 mb-4 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label fw-bold">Product Color ID</label>
+          <input type="number" class="form-control" formControlName="productColorId" placeholder="Product Color ID">
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label fw-bold">Media Type ID</label>
+          <input type="number" class="form-control" formControlName="mediaTypeId" placeholder="1 = Image, 2 = Video">
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label fw-bold">Media Asset ID</label>
+          <input type="number" class="form-control" formControlName="mediaAssetId" placeholder="Media Asset ID">
+        </div>
+
+        <div class="col-md-2">
+          <button type="submit" class="btn btn-success w-100 fw-bold" [disabled]="form.invalid">
+            <i class="bi bi-plus-circle me-1"></i> Add Media
+          </button>
+        </div>
+      </form>
+
+      <!-- Table Section -->
+      <div class="table-responsive">
+        <table class="table table-hover align-middle border">
+          <thead class="table-light">
+            <tr>
+              <th>ID</th>
+              <th>Product Color ID</th>
+              <th>Type</th>
+              <th>Preview</th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of PaginationResult?.items">
+              <td>{{ item.id }}</td>
+              <td>#{{ item.productColorId }}</td>
+              <td><span class="badge bg-info text-dark">{{ item.mediaTypeName || 'Type ' + item.mediaTypeId }}</span></td>
+              <td>
+                <img *ngIf="item.originalUrl || item.urlSmall" [src]="item.originalUrl || item.urlSmall" alt="Media" style="max-height: 45px; border-radius: 4px;" />
+                <span *ngIf="!item.originalUrl && !item.urlSmall" class="text-muted">Asset #{{ item.mediaAssetId }}</span>
+              </td>
+              <td class="text-center">
+                <button class="btn btn-sm btn-outline-danger" (click)="deleteItem(item.id)">
+                  <i class="bi bi-trash"></i> Delete
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="!PaginationResult?.items?.length">
+              <td colspan="5" class="text-center text-muted py-4">No product color media found.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Paginator -->
+      <mat-paginator
+        [length]="PaginationResult?.totalCount || 0"
+        [pageSize]="PageParam.PageSize"
+        [pageSizeOptions]="[5, 10, 25]"
+        (page)="onPageChange($event)"
+        showFirstLastButtons>
+      </mat-paginator>
+    </div>
+  </div>
+</div>

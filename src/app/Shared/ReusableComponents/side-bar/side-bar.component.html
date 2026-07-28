@@ -7,8 +7,28 @@
   <ul class="nav flex-column">
 
     <li class="nav-item fw-bold">
+      <a [routerLink]="['/mainLayout']" [routerLinkActiveOptions]="{exact: true}" routerLinkActive="active-link" class="nav-link">
+        <i class="bi bi-house-door me-1"></i> Home
+      </a>
+    </li>
+
+    <li class="nav-item fw-bold">
+      <a [routerLink]="['/mainLayout', 'catalog']" routerLinkActive="active-link" class="nav-link text-warning">
+        <i class="bi bi-shop me-1"></i> Product Catalog
+      </a>
+    </li>
+
+    <li class="nav-item fw-bold">
+      <a [routerLink]="['/mainLayout', 'customizer']" routerLinkActive="active-link" class="nav-link text-primary">
+        <i class="bi bi-palette-fill me-1"></i> Design Lab Studio
+      </a>
+    </li>
+
+    <li class="nav-item fw-bold">
       <a routerLink="/mainLayout/Product" routerLinkActive="active-link" class="nav-link">Product</a>
     </li>
+
+
 
     <li class="nav-item fw-bold">
       <a [routerLink]="['/mainLayout', 'about']" routerLinkActive="active-link" class="nav-link">About</a>
@@ -31,6 +51,26 @@
       <a [routerLink]="['/mainLayout', 'variant']" routerLinkActive="active-link" class="nav-link">Variant</a>
     </li>
 
+    <li class="nav-item fw-bold">
+      <a [routerLink]="['/mainLayout', 'product-color']" routerLinkActive="active-link" class="nav-link">Product Color</a>
+    </li>
+
+    <li class="nav-item fw-bold">
+      <a [routerLink]="['/mainLayout', 'product-color-media']" routerLinkActive="active-link" class="nav-link">Color Media</a>
+    </li>
+
+    <li class="nav-item fw-bold">
+      <a [routerLink]="['/mainLayout', 'product-variant']" routerLinkActive="active-link" class="nav-link">Product Variant</a>
+    </li>
+
+    <li class="nav-item fw-bold">
+      <a [routerLink]="['/mainLayout', 'design-zone']" routerLinkActive="active-link" class="nav-link">Design Zone</a>
+    </li>
+
+    <li class="nav-item fw-bold">
+      <a [routerLink]="['/mainLayout', 'orders']" routerLinkActive="active-link" class="nav-link">Orders</a>
+    </li>
+
 
     <li class="nav-item mt-auto fw-bold">
         <a href="#" class="nav-link text-danger">Logout</a>
@@ -38,4 +78,4 @@
 
   </ul>
 
-</div>
+</div>

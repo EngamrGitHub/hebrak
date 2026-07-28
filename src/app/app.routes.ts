@@ -3,9 +3,13 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
     {
         path: '',
-        loadComponent: ()=> import('./Pages/login/login.component').then(c=>c.LoginComponent)
+        redirectTo: 'mainLayout',
+        pathMatch: 'full'
     },
-    
+    {
+        path: 'login',
+        loadComponent: () => import('./Pages/login/login.component').then(c=>c.LoginComponent)
+    },
     {
         path: 'mainLayout', 
         loadComponent: () => import('./Layouts/main-layout/main-layout.component').then(m => m.MainLayoutComponent),
@@ -14,6 +18,8 @@ export const routes: Routes = [
                 path:'',
                 loadComponent: () => import('./Pages/home/home.component').then(m => m.HomeComponent),
             },
+
+
 
             {
                 path:'ColorOption',
@@ -51,8 +57,40 @@ export const routes: Routes = [
             {
                 path:'variant',
                 loadComponent: () => import('./Pages/variant/variant.component').then(m => m.VariantComponent),
+            },
+            {
+                path: 'product-color',
+                loadComponent: () => import('./Pages/product-color/product-color.component').then(m => m.ProductColorComponent)
+            },
+            {
+                path: 'product-color-media',
+                loadComponent: () => import('./Pages/product-color-media/product-color-media.component').then(m => m.ProductColorMediaComponent)
+            },
+            {
+                path: 'product-variant',
+                loadComponent: () => import('./Pages/product-variant/product-variant.component').then(m => m.ProductVariantComponent)
+            },
+            {
+                path: 'design-zone',
+                loadComponent: () => import('./Pages/design-zone/design-zone.component').then(m => m.DesignZoneComponent)
+            },
+            {
+                path: 'orders',
+                loadComponent: () => import('./Pages/order/order.component').then(m => m.OrderComponent)
+            },
+            {
+                path: 'catalog',
+                loadComponent: () => import('./Pages/catalog/catalog.component').then(m => m.CatalogComponent)
+            },
+            {
+                path: 'customizer/:id',
+                loadComponent: () => import('./Pages/customizer/customizer.component').then(m => m.CustomizerComponent)
+            },
+            {
+                path: 'customizer',
+                loadComponent: () => import('./Pages/customizer/customizer.component').then(m => m.CustomizerComponent)
             }
-
         ]
     },
 ];
+

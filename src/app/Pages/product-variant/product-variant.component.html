@@ -1,0 +1,94 @@
+<div class="container-fluid p-4">
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <h4 class="m-0">Product Variant Stock & Price Management</h4>
+    </div>
+    <div class="card-body">
+
+      <!-- Form Section -->
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="row g-3 mb-4 align-items-end">
+        <div class="col-md-2">
+          <label class="form-label fw-bold">Product Color ID</label>
+          <input type="number" class="form-control" formControlName="productColorId" placeholder="Color Link ID">
+        </div>
+
+        <div class="col-md-2">
+          <label class="form-label fw-bold">Size Option ID</label>
+          <input type="number" class="form-control" formControlName="sizeId" placeholder="Size ID">
+        </div>
+
+        <div class="col-md-2">
+          <label class="form-label fw-bold">SKU</label>
+          <input type="text" class="form-control" formControlName="sku" placeholder="SKU Code">
+        </div>
+
+        <div class="col-md-2">
+          <label class="form-label fw-bold">Price</label>
+          <input type="number" class="form-control" formControlName="price" placeholder="0.00">
+        </div>
+
+        <div class="col-md-2">
+          <label class="form-label fw-bold">Stock Qty</label>
+          <input type="number" class="form-control" formControlName="quantity" placeholder="0">
+        </div>
+
+        <div class="col-md-2">
+          <button type="submit" class="btn btn-success w-100 fw-bold" [disabled]="form.invalid">
+            <i class="bi bi-plus-circle me-1"></i> Add Variant
+          </button>
+        </div>
+      </form>
+
+      <!-- Table Section -->
+      <div class="table-responsive">
+        <table class="table table-hover align-middle border">
+          <thead class="table-light">
+            <tr>
+              <th>ID</th>
+              <th>SKU</th>
+              <th>Product / Color</th>
+              <th>Size</th>
+              <th>Price</th>
+              <th>Stock Qty</th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of PaginationResult?.items">
+              <td>{{ item.id }}</td>
+              <td><code>{{ item.sku }}</code></td>
+              <td>
+                <span class="fw-bold me-2">{{ item.productName || '#' + item.productColorId }}</span>
+                <span class="badge bg-secondary" *ngIf="item.colorName">{{ item.colorName }}</span>
+              </td>
+              <td><span class="badge bg-dark">{{ item.sizeName || '#' + item.sizeId }}</span></td>
+              <td class="fw-bold text-success">${{ item.price }}</td>
+              <td>
+                <span [class]="item.quantity > 0 ? 'badge bg-success' : 'badge bg-danger'">
+                  {{ item.quantity }} in stock
+                </span>
+              </td>
+              <td class="text-center">
+                <button class="btn btn-sm btn-outline-danger" (click)="deleteItem(item.id)">
+                  <i class="bi bi-trash"></i> Delete
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="!PaginationResult?.items?.length">
+              <td colspan="7" class="text-center text-muted py-4">No product variants found.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Paginator -->
+      <mat-paginator
+        [length]="PaginationResult?.totalCount || 0"
+        [pageSize]="PageParam.PageSize"
+        [pageSizeOptions]="[5, 10, 25]"
+        (page)="onPageChange($event)"
+        showFirstLastButtons>
+      </mat-paginator>
+    </div>
+  </div>
+</div>

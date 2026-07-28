@@ -1,0 +1,51 @@
+<div class="container-fluid p-4">
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <h4 class="m-0">Customer Orders Dashboard</h4>
+    </div>
+    <div class="card-body">
+
+      <!-- Table Section -->
+      <div class="table-responsive">
+        <table class="table table-hover align-middle border">
+          <thead class="table-light">
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Date</th>
+              <th>Total Amount</th>
+              <th>Items Count</th>
+              <th class="text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of PaginationResult?.items">
+              <td><strong>#{{ item.id }}</strong></td>
+              <td>{{ item.customerName || item.customerId }}</td>
+              <td>{{ item.createdAt | date:'medium' }}</td>
+              <td class="fw-bold text-success">${{ item.totalAmount }}</td>
+              <td><span class="badge bg-secondary">{{ item.orderItems?.length || 0 }} items</span></td>
+              <td class="text-center">
+                <button class="btn btn-sm btn-outline-danger" (click)="deleteItem(item.id)">
+                  <i class="bi bi-trash"></i> Cancel Order
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="!PaginationResult?.items?.length">
+              <td colspan="6" class="text-center text-muted py-4">No customer orders placed yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Paginator -->
+      <mat-paginator
+        [length]="PaginationResult?.totalCount || 0"
+        [pageSize]="PageParam.PageSize"
+        [pageSizeOptions]="[5, 10, 25]"
+        (page)="onPageChange($event)"
+        showFirstLastButtons>
+      </mat-paginator>
+    </div>
+  </div>
+</div>
