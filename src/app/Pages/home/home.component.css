@@ -1,0 +1,27 @@
+.home-hero-section {
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+}
+
+.hero-bg-overlay {
+  background: radial-gradient(circle at 80% 20%, rgba(124, 58, 237, 0.25) 0%, transparent 60%);
+}
+
+.fw-extrabold {
+  font-weight: 800;
+}
+
+.hero-mockup-card {
+  transition: transform 0.3s ease;
+}
+
+.hero-mockup-card:hover {
+  transform: scale(1.02);
+}
+
+.step-card {
+  transition: transform 0.2s ease;
+}
+
+.step-card:hover {
+  transform: translateY(-4px);
+}
