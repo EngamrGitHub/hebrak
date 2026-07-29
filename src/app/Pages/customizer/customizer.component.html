@@ -3,23 +3,23 @@
   <!-- Top Studio Header Navigation -->
   <div class="studio-header bg-white border-bottom px-4 py-3 d-flex align-items-center justify-content-between shadow-sm sticky-top" style="z-index: 1000;">
     <div class="d-flex align-items-center gap-3">
-      <a routerLink="/mainLayout/catalog" class="btn btn-outline-secondary btn-sm fw-bold">
-        <i class="bi bi-arrow-left me-1"></i> Catalog
+      <a routerLink="/catalog" class="btn btn-outline-secondary btn-sm fw-bold">
+        <i class="bi bi-arrow-left me-1"></i> الكتالوج
       </a>
       <div>
         <h5 class="fw-bold m-0 text-dark">{{ productName }}</h5>
-        <span class="small text-muted"><i class="bi bi-shield-check text-success me-1"></i> Guaranteed Delivery & Premium Print Quality</span>
+        <span class="small text-muted"><i class="bi bi-shield-check text-success me-1"></i> خامات قطنية 100% وطباعة أصلية مضمونة</span>
       </div>
     </div>
 
     <div class="d-flex align-items-center gap-3">
       <div class="text-end me-2 d-none d-md-block">
-        <span class="small text-muted d-block">Est. Total ({{ totalQuantity }} items)</span>
-        <span class="fs-5 fw-bold text-success">${{ totalPrice | number:'1.2-2' }}</span>
-        <span class="small text-muted"> (${{ unitPrice | number:'1.2-2' }} / item)</span>
+        <span class="small text-muted d-block">إجمالي التكلفة ({{ totalQuantity }} قطعة)</span>
+        <span class="fs-5 fw-bold text-success">{{ totalPrice | number:'1.0-0' }} ج.م</span>
+        <span class="small text-muted"> ({{ unitPrice | number:'1.0-0' }} ج.م / قطعة)</span>
       </div>
       <button class="btn btn-warning btn-lg fw-bold shadow-sm px-4" (click)="placeOrder()">
-        <i class="bi bi-cart-check-fill me-2"></i> Next: Review & Checkout
+        <i class="bi bi-cart-check-fill me-2"></i> تأكيد الطلب للشراء
       </button>
     </div>
   </div>
@@ -37,9 +37,17 @@
               <li class="nav-item">
                 <button 
                   class="nav-link fw-bold py-2 px-1" 
+                  [class.active]="activeTab === 'style'"
+                  (click)="activeTab = 'style'">
+                  <i class="bi bi-tskill me-1"></i> الموديل
+                </button>
+              </li>
+              <li class="nav-item">
+                <button 
+                  class="nav-link fw-bold py-2 px-1" 
                   [class.active]="activeTab === 'text'"
                   (click)="activeTab = 'text'">
-                  <i class="bi bi-fonts me-1"></i> Text
+                  <i class="bi bi-fonts me-1"></i> النص
                 </button>
               </li>
               <li class="nav-item">
@@ -47,7 +55,7 @@
                   class="nav-link fw-bold py-2 px-1" 
                   [class.active]="activeTab === 'art'"
                   (click)="activeTab = 'art'">
-                  <i class="bi bi-image me-1"></i> Art
+                  <i class="bi bi-image me-1"></i> الشعار
                 </button>
               </li>
               <li class="nav-item">
@@ -55,7 +63,7 @@
                   class="nav-link fw-bold py-2 px-1" 
                   [class.active]="activeTab === 'color'"
                   (click)="activeTab = 'color'">
-                  <i class="bi bi-palette me-1"></i> Color
+                  <i class="bi bi-palette me-1"></i> اللون
                 </button>
               </li>
               <li class="nav-item">
@@ -63,7 +71,7 @@
                   class="nav-link fw-bold py-2 px-1" 
                   [class.active]="activeTab === 'quantity'"
                   (click)="activeTab = 'quantity'">
-                  <i class="bi bi-grid-3x3 me-1"></i> Sizes
+                  <i class="bi bi-grid-3x3 me-1"></i> المقاس
                 </button>
               </li>
             </ul>
@@ -71,33 +79,55 @@
 
           <div class="card-body p-4">
 
+            <!-- TAB 0: GARMENT MODEL STYLE SELECTOR -->
+            <div *ngIf="activeTab === 'style'">
+              <h6 class="fw-bold mb-2"><i class="bi bi-tskill text-primary me-2"></i> اختر موديل التيشيرت السادة</h6>
+              <p class="small text-muted mb-3">حدد شكل الموديل (نصف كم / كم طويل / هوديج / كاب):</p>
+
+              <div class="d-grid gap-2">
+                <button 
+                  *ngFor="let style of garmentStyles"
+                  type="button" 
+                  class="btn d-flex align-items-center justify-content-between p-3 border rounded-3"
+                  [class.btn-primary]="selectedGarmentStyle === style.id"
+                  [class.btn-outline-dark]="selectedGarmentStyle !== style.id"
+                  (click)="selectGarmentStyle(style.id)">
+                  <div class="d-flex align-items-center gap-2">
+                    <i [class]="'bi ' + style.icon + ' fs-4'"></i>
+                    <span class="fw-bold fs-6">{{ style.nameAr }}</span>
+                  </div>
+                  <i *ngIf="selectedGarmentStyle === style.id" class="bi bi-check-circle-fill fs-5"></i>
+                </button>
+              </div>
+            </div>
+
             <!-- TAB 1: ADD TEXT TOOL -->
             <div *ngIf="activeTab === 'text'">
-              <h6 class="fw-bold mb-3"><i class="bi bi-pencil-square text-primary me-2"></i> Add & Customize Text</h6>
+              <h6 class="fw-bold mb-3"><i class="bi bi-pencil-square text-primary me-2"></i> كتابة وتخصيص النص</h6>
               
               <div class="mb-3">
-                <label class="form-label small fw-bold">Text Line</label>
+                <label class="form-label small fw-bold">نص التصميم (أمر / شعارك / اسمك)</label>
                 <input 
                   type="text" 
                   class="form-control form-control-lg" 
                   [(ngModel)]="addedText" 
                   (input)="updateText()"
-                  placeholder="Type your text here...">
+                  placeholder="اكتب نص التصميم هنا...">
               </div>
 
               <div class="row g-2 mb-3">
                 <div class="col-6">
-                  <label class="form-label small fw-bold">Text Color</label>
+                  <label class="form-label small fw-bold">لون النص</label>
                   <input type="color" class="form-control form-control-color w-100" [(ngModel)]="textColor" (input)="updateText()">
                 </div>
                 <div class="col-6">
-                  <label class="form-label small fw-bold">Font Size ({{ fontSize }}px)</label>
-                  <input type="range" class="form-range" min="14" max="48" [(ngModel)]="fontSize" (input)="updateText()">
+                  <label class="form-label small fw-bold">حجم النص ({{ fontSize }}px)</label>
+                  <input type="range" class="form-range" min="14" max="52" [(ngModel)]="fontSize" (input)="updateText()">
                 </div>
               </div>
 
               <div class="mb-3">
-                <label class="form-label small fw-bold">Font Family</label>
+                <label class="form-label small fw-bold">نوع الخط (Font Family)</label>
                 <select class="form-select" [(ngModel)]="fontFamily" (change)="updateText()">
                   <option value="Outfit">Outfit (Bold Modern)</option>
                   <option value="Inter">Inter (Clean Sans)</option>
@@ -110,59 +140,75 @@
 
             <!-- TAB 2: CLIPART & ARTWORK -->
             <div *ngIf="activeTab === 'art'">
-              <h6 class="fw-bold mb-3"><i class="bi bi-stars text-warning me-2"></i> CustomInk Graphic Library</h6>
-              <p class="small text-muted mb-3">Choose popular graphic logos or upload your custom PNG/SVG logo.</p>
+              <h6 class="fw-bold mb-3"><i class="bi bi-stars text-warning me-2"></i> رفع وتخصيص الشعارات والصور</h6>
               
+              <!-- File Upload Action Box -->
+              <div class="p-3 bg-light rounded-3 border text-center mb-4">
+                <i class="bi bi-cloud-arrow-up display-4 text-primary d-block mb-2"></i>
+                <h6 class="fw-bold mb-1">ارفع صورتك أو شعارك الخاص</h6>
+                <p class="small text-muted mb-3">اختر أي صورة من جهازك (PNG, JPG, WEBP, SVG)</p>
+
+                <label class="btn btn-primary fw-bold px-4 py-2 rounded-pill shadow-sm">
+                  <i class="bi bi-upload me-2"></i> اختر صورة من جهازك
+                  <input type="file" class="d-none" accept="image/*" (change)="handleFileUpload($event)">
+                </label>
+              </div>
+
+              <!-- Uploaded Image Preview Box -->
+              <div *ngIf="uploadedImageSrc" class="p-3 bg-white border rounded-3 text-center mb-4 shadow-sm position-relative">
+                <span class="badge bg-success position-absolute top-0 start-0 m-2">تم الرفع</span>
+                <img [src]="uploadedImageSrc" alt="Uploaded Logo" class="img-thumbnail mb-2" style="max-height: 120px; object-fit: contain;">
+                <div class="d-flex justify-content-center gap-2">
+                  <button class="btn btn-sm btn-outline-danger fw-bold" (click)="clearUploadedImage()">
+                    <i class="bi bi-trash me-1"></i> إزالة الصورة
+                  </button>
+                </div>
+              </div>
+
+              <div class="small text-muted mb-2 fw-bold">أو اختر من الشعارات الجاهزة:</div>
               <div class="row g-2 mb-4">
                 <div class="col-6">
                   <button type="button" class="btn btn-outline-dark w-100 py-3 text-center" (click)="addClipart('Sports Team')">
                     <i class="bi bi-trophy fs-2 d-block mb-1 text-warning"></i>
-                    <span class="small fw-bold">Sports & Teams</span>
+                    <span class="small fw-bold">فريق رياضي</span>
                   </button>
                 </div>
                 <div class="col-6">
                   <button type="button" class="btn btn-outline-dark w-100 py-3 text-center" (click)="addClipart('Company Logo')">
                     <i class="bi bi-building fs-2 d-block mb-1 text-primary"></i>
-                    <span class="small fw-bold">Company Logo</span>
+                    <span class="small fw-bold">شعار شركة</span>
                   </button>
                 </div>
                 <div class="col-6">
                   <button type="button" class="btn btn-outline-dark w-100 py-3 text-center" (click)="addClipart('Mascot')">
                     <i class="bi bi-emoji-smile fs-2 d-block mb-1 text-danger"></i>
-                    <span class="small fw-bold">Mascots</span>
+                    <span class="small fw-bold">شعار شخصية</span>
                   </button>
                 </div>
                 <div class="col-6">
                   <button type="button" class="btn btn-outline-dark w-100 py-3 text-center" (click)="addClipart('Event')">
                     <i class="bi bi-calendar-event fs-2 d-block mb-1 text-success"></i>
-                    <span class="small fw-bold">Events & Reunion</span>
+                    <span class="small fw-bold">مناسبات وحفلات</span>
                   </button>
                 </div>
-              </div>
-
-              <div class="border-top pt-3 text-center">
-                <label class="btn btn-outline-primary btn-sm w-100 fw-bold">
-                  <i class="bi bi-upload me-1"></i> Upload Custom Logo (PNG/SVG)
-                  <input type="file" class="d-none" accept="image/*">
-                </label>
               </div>
             </div>
 
             <!-- TAB 3: GARMENT COLOR OPTION -->
             <div *ngIf="activeTab === 'color'">
-              <h6 class="fw-bold mb-2"><i class="bi bi-palette text-info me-2"></i> Select Shirt Color</h6>
-              <p class="small text-muted mb-3">Current: <strong class="text-dark">{{ selectedColor.name }}</strong></p>
+              <h6 class="fw-bold mb-2"><i class="bi bi-palette text-info me-2"></i> اختر لون التيشيرت السادة</h6>
+              <p class="small text-muted mb-3">اللون الحالي: <strong class="text-dark">{{ selectedColor.name }}</strong></p>
 
               <div class="d-grid gap-2">
                 <button 
                   *ngFor="let col of garmentColors"
                   type="button" 
-                  class="btn d-flex align-items-center justify-content-between p-2 border"
+                  class="btn d-flex align-items-center justify-content-between p-2 border rounded-3"
                   [class.border-primary]="selectedColor.id === col.id"
                   [class.bg-light]="selectedColor.id === col.id"
                   (click)="selectColor(col)">
                   <div class="d-flex align-items-center gap-2">
-                    <span class="color-swatch-circle shadow-sm" [style.background-color]="col.hexCode"></span>
+                    <span class="color-swatch-circle shadow-sm border" [style.background-color]="col.hexCode" style="width: 22px; height: 22px; border-radius: 50%;"></span>
                     <span class="fw-bold small">{{ col.name }}</span>
                   </div>
                   <i *ngIf="selectedColor.id === col.id" class="bi bi-check-circle-fill text-primary"></i>
@@ -172,21 +218,21 @@
 
             <!-- TAB 4: SIZES & QUANTITIES -->
             <div *ngIf="activeTab === 'quantity'">
-              <h6 class="fw-bold mb-3"><i class="bi bi-calculator me-2 text-success"></i> Select Sizes & Quantities</h6>
+              <h6 class="fw-bold mb-3"><i class="bi bi-calculator me-2 text-success"></i> حدد المقاسات والكمية</h6>
               
               <div class="table-responsive">
                 <table class="table table-sm align-middle">
                   <thead class="table-light">
                     <tr>
-                      <th>Size</th>
-                      <th>Price</th>
-                      <th style="width: 100px;">Qty</th>
+                      <th>المقاس</th>
+                      <th>السعر</th>
+                      <th style="width: 100px;">الكمية</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr *ngFor="let item of sizeQuantities">
                       <td><span class="badge bg-dark fs-6">{{ item.sizeName }}</span></td>
-                      <td class="small fw-bold text-muted">${{ item.price }}</td>
+                      <td class="small fw-bold text-muted">{{ item.price }} ج.م</td>
                       <td>
                         <input 
                           type="number" 
@@ -201,12 +247,12 @@
 
               <div class="bg-light p-3 rounded-3 mt-3">
                 <div class="d-flex justify-content-between small text-muted mb-1">
-                  <span>Total Items:</span>
-                  <strong class="text-dark">{{ totalQuantity }} pcs</strong>
+                  <span>إجمالي القطع:</span>
+                  <strong class="text-dark">{{ totalQuantity }} قطعة</strong>
                 </div>
                 <div class="d-flex justify-content-between fw-bold text-dark fs-5">
-                  <span>Total Amount:</span>
-                  <span class="text-success">${{ totalPrice | number:'1.2-2' }}</span>
+                  <span>المبلغ الإجمالي:</span>
+                  <span class="text-success">{{ totalPrice | number:'1.0-0' }} ج.م</span>
                 </div>
               </div>
             </div>
@@ -222,7 +268,7 @@
           <!-- Design Zone Switcher Bar (Front, Back, Sleeves) -->
           <div class="card-header bg-white p-3 border-bottom d-flex align-items-center justify-content-between flex-wrap gap-2">
             <div class="d-flex align-items-center gap-2">
-              <span class="small fw-bold text-muted me-2">Design Printable Zone:</span>
+              <span class="small fw-bold text-muted me-2">مكان الطباعة على التيشيرت:</span>
               <div class="btn-group">
                 <button 
                   *ngFor="let zone of designZones"
@@ -235,38 +281,143 @@
               </div>
             </div>
 
-            <div class="small text-muted">
-              <i class="bi bi-info-circle me-1"></i> Print Area: 12" x 16" (High Definition Screen Print)
+            <!-- Position Control Action Bar -->
+            <div class="d-flex align-items-center gap-1">
+              <span class="small fw-bold text-muted me-1">التحكم بالتصميم:</span>
+              <button class="btn btn-sm btn-outline-secondary" (click)="moveDesign(0, -1)" title="تحريك لأعلى"><i class="bi bi-arrow-up"></i></button>
+              <button class="btn btn-sm btn-outline-secondary" (click)="moveDesign(0, 1)" title="تحريك لأسفل"><i class="bi bi-arrow-down"></i></button>
+              <button class="btn btn-sm btn-outline-secondary" (click)="moveDesign(-1, 0)" title="تحريك لليسار"><i class="bi bi-arrow-left"></i></button>
+              <button class="btn btn-sm btn-outline-secondary" (click)="moveDesign(1, 0)" title="تحريك لليمين"><i class="bi bi-arrow-right"></i></button>
+              <button class="btn btn-sm btn-outline-info" (click)="scaleDesign(0.1)" title="تكبير"><i class="bi bi-zoom-in"></i></button>
+              <button class="btn btn-sm btn-outline-info" (click)="scaleDesign(-0.1)" title="تصغير"><i class="bi bi-zoom-out"></i></button>
+              <button class="btn btn-sm btn-outline-dark" (click)="rotateDesign(15)" title="تدوير"><i class="bi bi-arrow-clockwise"></i></button>
+              <button class="btn btn-sm btn-outline-danger" (click)="centerDesign()" title="توسط سنتر"><i class="bi bi-aspect-ratio"></i> سنتر</button>
             </div>
           </div>
 
           <!-- Canvas Interactive Studio Viewport -->
           <div class="card-body p-4 text-center bg-light position-relative d-flex align-items-center justify-content-center" style="min-height: 520px;">
-            <canvas #designCanvas width="520" height="460" class="shadow-sm rounded-3 bg-white"></canvas>
+            <canvas 
+              #designCanvas 
+              width="520" 
+              height="460" 
+              class="shadow-sm rounded-3 bg-white border"
+              (mousedown)="onCanvasMouseDown($event)"
+              (mousemove)="onCanvasMouseMove($event)"
+              (mouseup)="onCanvasMouseUp()">
+            </canvas>
           </div>
 
           <!-- Studio Bottom Summary Bar -->
           <div class="card-footer bg-white p-3 border-top d-flex align-items-center justify-content-between flex-wrap gap-3">
             <div class="d-flex align-items-center gap-3">
               <div>
-                <span class="small text-muted d-block">Selected Garment Color:</span>
+                <span class="small text-muted d-block">لون التيشيرت المحدد:</span>
                 <span class="badge bg-secondary"><span class="d-inline-block rounded-circle me-1" [style.background-color]="selectedColor.hexCode" style="width: 10px; height: 10px;"></span> {{ selectedColor.name }}</span>
               </div>
               <div class="border-start ps-3">
-                <span class="small text-muted d-block">Print Location:</span>
+                <span class="small text-muted d-block">مكان الطباعة:</span>
                 <span class="badge bg-primary">{{ selectedZone.name }}</span>
               </div>
             </div>
 
             <button class="btn btn-warning btn-lg fw-bold shadow-sm" (click)="placeOrder()">
-              Submit Order & Checkout <i class="bi bi-arrow-right ms-2"></i>
+              تأكيد وإرسال الطلب <i class="bi bi-arrow-right ms-2"></i>
             </button>
           </div>
 
         </div>
-      </div>
+</div>
 
+<!-- CUSTOMER CHECKOUT DATA MODAL -->
+<div *ngIf="showCheckoutModal" class="modal fade show d-block" tabindex="-1" style="background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+      <div class="modal-header bg-dark text-white p-3">
+        <h5 class="modal-title fw-bold">
+          <i class="bi bi-cart-check-fill text-warning me-2"></i> استكمال بيانات الشحن والتوصيل
+        </h5>
+        <button type="button" class="btn-close btn-close-white" (click)="closeCheckoutModal()"></button>
+      </div>
+      <div class="modal-body p-4 dir-rtl" style="max-height: 65vh; overflow-y: auto;">
+
+        <!-- Order Summary Box -->
+        <div class="p-3 bg-light rounded-3 border mb-4">
+          <h6 class="fw-bold text-primary mb-2"><i class="bi bi-bag-check me-1"></i> ملخص الطلب والمواصفات:</h6>
+          <div class="row g-2 small">
+            <div class="col-md-4"><strong>الموديل:</strong> {{ selectedGarmentStyle }}</div>
+            <div class="col-md-4"><strong>اللون:</strong> {{ selectedColor.name }}</div>
+            <div class="col-md-4"><strong>منطقة الطباعة:</strong> {{ selectedZone.name }}</div>
+            <div class="col-md-6"><strong>إجمالي القطع:</strong> {{ totalQuantity }} قطعة</div>
+            <div class="col-md-6"><strong>الإجمالي النهائي:</strong> <span class="fw-bold text-success fs-6">{{ totalPrice | number }} ج.م</span></div>
+          </div>
+        </div>
+
+        <!-- Customer Inputs Form -->
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label fw-bold">اسم العميل بالكامل <span class="text-danger">*</span></label>
+            <input type="text" class="form-control form-control-lg" placeholder="مثال: أحمد محمود العبد" [(ngModel)]="checkoutForm.customerName">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold">رقم الهاتف المحمول / واتساب <span class="text-danger">*</span></label>
+            <input type="tel" class="form-control form-control-lg" placeholder="مثال: 01012345678" [(ngModel)]="checkoutForm.phone">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold">المحافظة <span class="text-danger">*</span></label>
+            <select class="form-select form-select-lg" [(ngModel)]="checkoutForm.governorate">
+              <option value="القاهرة">القاهرة</option>
+              <option value="الجيزة">الجيزة</option>
+              <option value="الإسكندرية">الإسكندرية</option>
+              <option value="البحيرة">البحيرة</option>
+              <option value="الدقهلية">الدقهلية (المنصورة)</option>
+              <option value="الشرقية">الشرقية (الزقازيق)</option>
+              <option value="الغربية">الغربية (طنطا)</option>
+              <option value="المنوفية">المنوفية</option>
+              <option value="القليوبية">القليوبية</option>
+              <option value="كفر الشيخ">كفر الشيخ</option>
+              <option value="دمياط">دمياط</option>
+              <option value="بورسعيد">بورسعيد</option>
+              <option value="الإسماعيلية">الإسماعيلية</option>
+              <option value="السويس">السويس</option>
+              <option value="أسيوط">أسيوط</option>
+              <option value="سوهاج">سوهاج</option>
+              <option value="المنيا">المنيا</option>
+              <option value="قنا">قنا</option>
+              <option value="الأقصر">الأقصر</option>
+              <option value="أسوان">أسوان</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-bold">المدينة / المنطقة</label>
+            <input type="text" class="form-control form-control-lg" placeholder="مثال: مدينة نصر / دمنهور" [(ngModel)]="checkoutForm.city">
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-bold">العنوان التفصيلي للتوصيل <span class="text-danger">*</span></label>
+            <textarea class="form-control" rows="2" placeholder="الشارع - رقم العمارة - الدور - رقم الشقة - علامة مميزة" [(ngModel)]="checkoutForm.address"></textarea>
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-bold">ملاحظات خاصة بالشحن أو الطباعة</label>
+            <input type="text" class="form-control" placeholder="ملاحظات المواعيد أو تفاصيل إضافية" [(ngModel)]="checkoutForm.notes">
+          </div>
+        </div>
+
+        <!-- Payment Method Notice -->
+        <div class="mt-4 p-3 bg-warning bg-opacity-10 border border-warning rounded-3 d-flex align-items-center gap-3">
+          <i class="bi bi-cash-stack text-warning display-6"></i>
+          <div>
+            <h6 class="fw-bold mb-0">طريقة الدفع: الدفع عند الاستلام (Cash on Delivery)</h6>
+            <small class="text-muted">يتم الدفع نقداً عند استلام الشحنة ومعاينتها من مندوب التوصيل.</small>
+          </div>
+        </div>
+
+      </div>
+      <div class="modal-footer bg-light p-3 border-top d-flex justify-content-between align-items-center">
+        <button type="button" class="btn btn-outline-secondary fw-bold px-4" (click)="closeCheckoutModal()">إلغاء</button>
+        <button type="button" class="btn btn-success btn-lg fw-bold px-5 shadow" (click)="submitOrderWithCustomerDetails()">
+          تأكيد وإرسال الطلب <i class="bi bi-check-circle-fill ms-1"></i>
+        </button>
+      </div>
     </div>
   </div>
-
 </div>

@@ -1,17 +1,16 @@
 <div class="customink-catalog-wrapper">
 
   <!-- Hero Header Banner -->
-  <div class="catalog-hero bg-dark text-white p-4 p-md-5 mb-4 rounded-3 shadow-sm text-center">
+  <div class="catalog-hero bg-dark text-white p-4 p-md-5 mb-4 rounded-4 shadow-lg text-center position-relative overflow-hidden">
     <div class="d-flex justify-content-center align-items-center gap-2 mb-2">
-      <span class="badge bg-success text-white fw-bold text-uppercase">Live Backend Connected</span>
-      <span class="badge bg-warning text-dark fw-bold text-uppercase">CustomInk Studio</span>
+      <span class="badge bg-warning text-dark fw-bold text-uppercase"><i class="bi bi-stars me-1"></i> Hebrak Official Apparel Catalog</span>
     </div>
-    <h1 class="display-5 fw-bold mb-2">Custom T-Shirts & Custom Apparel</h1>
-    <p class="lead mb-3 text-light opacity-75">Design custom t-shirts, hoodies & gear with no setup fees and fast free shipping.</p>
+    <h1 class="display-5 fw-bold mb-2">كتالوج الملابس والمنتجات المخصصة</h1>
+    <p class="lead mb-3 text-light opacity-90">اختر من بين تشكيلة التيشيرتات، الهوديز، والقبعات المصممة خصيصاً بأعلى خامات القطن والطباعة.</p>
 
     <!-- Quick DB Seeder Button -->
     <button class="btn btn-outline-light btn-sm fw-bold rounded-pill px-3" (click)="seedSampleProductToBackend()">
-      <i class="bi bi-database-add me-1"></i> Add Product to .NET Database
+      <i class="bi bi-plus-circle me-1"></i> إضافة منتج جديد للكتالوج
     </button>
   </div>
 
@@ -20,51 +19,51 @@
 
       <!-- Left Sidebar Filters -->
       <div class="col-lg-3 col-md-4">
-        <div class="card border-0 shadow-sm sticky-top" style="top: 80px; z-index: 100;">
-          <div class="card-header bg-white py-3 border-bottom">
-            <h5 class="fw-bold m-0"><i class="bi bi-funnel me-2 text-primary"></i> Filter Products</h5>
+        <div class="card border-0 shadow-sm sticky-top rounded-4" style="top: 80px; z-index: 100;">
+          <div class="card-header bg-white py-3 border-bottom rounded-top-4">
+            <h5 class="fw-bold m-0"><i class="bi bi-funnel me-2 text-primary"></i> تصفية المنتجات</h5>
           </div>
           <div class="card-body">
             
             <!-- Category Filter -->
             <div class="mb-4">
-              <label class="fw-bold form-label text-secondary small text-uppercase">Categories</label>
+              <label class="fw-bold form-label text-secondary small text-uppercase">الأقسام والفئات</label>
 
               <div class="list-group list-group-flush border-0">
                 <button 
                   type="button" 
-                  class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-2"
+                  class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-2 fw-semibold"
                   [class.active]="selectedCategoryId === null"
                   (click)="selectCategory(null)">
-                  All Products
+                  جميع المنتجات
                   <span class="badge rounded-pill bg-light text-dark">{{ catalogProducts.length }}</span>
                 </button>
                 
                 <button 
                   *ngFor="let cat of categories"
                   type="button" 
-                  class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-2"
+                  class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-2 fw-semibold"
                   [class.active]="selectedCategoryId === cat.id"
                   (click)="selectCategory(cat.id)">
-                  {{ cat.name }}
+                  {{ cat.nameAr || cat.name }}
                 </button>
               </div>
             </div>
 
             <!-- Features Filter -->
             <div class="mb-4">
-              <label class="fw-bold form-label text-secondary small text-uppercase">Order Type</label>
+              <label class="fw-bold form-label text-secondary small text-uppercase">نوع الطلب والشحن</label>
               <div class="form-check mb-2">
-                <input class="form-check-input" type="checkbox" id="noMin">
-                <label class="form-check-label" for="noMin">No Minimum Quantity</label>
+                <input class="form-check-input" type="checkbox" id="noMin" checked>
+                <label class="form-check-label fw-semibold" for="noMin">بدون حد أدنى للكمية</label>
               </div>
               <div class="form-check mb-2">
-                <input class="form-check-input" type="checkbox" id="rush">
-                <label class="form-check-label" for="rush">Rush Delivery Available</label>
+                <input class="form-check-input" type="checkbox" id="rush" checked>
+                <label class="form-check-label fw-semibold" for="rush">تسليم سريع خلال 3 أيام</label>
               </div>
               <div class="form-check">
-                <input class="form-check-input" type="checkbox" id="eco">
-                <label class="form-check-label" for="eco">Eco-Friendly Fabrics</label>
+                <input class="form-check-input" type="checkbox" id="eco" checked>
+                <label class="form-check-label fw-semibold" for="eco">قطن أورجانيك 100%</label>
               </div>
             </div>
 
@@ -76,7 +75,7 @@
       <div class="col-lg-9 col-md-8">
         
         <!-- Search & Toolbar -->
-        <div class="card border-0 shadow-sm mb-4">
+        <div class="card border-0 shadow-sm mb-4 rounded-4">
           <div class="card-body py-3">
             <div class="row align-items-center g-3">
               <div class="col-md-7">
@@ -85,19 +84,19 @@
                   <input 
                     type="text" 
                     class="form-control border-start-0 ps-0" 
-                    placeholder="Search t-shirts, hoodies, caps..."
+                    placeholder="ابحث عن تيشيرتات، هوديز، قبعات..."
                     [(ngModel)]="searchQuery"
                     (input)="applyFilters()">
                 </div>
               </div>
 
               <div class="col-md-5 d-flex align-items-center justify-content-md-end gap-2">
-                <label class="small text-nowrap fw-bold text-muted">Sort By:</label>
-                <select class="form-select form-select-sm w-auto" [(ngModel)]="sortBy" (change)="applyFilters()">
-                  <option value="popular">Most Popular</option>
-                  <option value="rating">Highest Rated</option>
-                  <option value="price-low">Price: Low to High</option>
-                  <option value="price-high">Price: High to Low</option>
+                <label class="small text-nowrap fw-bold text-muted">ترتيب حسب:</label>
+                <select class="form-select form-select-sm w-auto rounded-pill" [(ngModel)]="sortBy" (change)="applyFilters()">
+                  <option value="popular">الأكثر طلباً</option>
+                  <option value="rating">الأعلى تقييماً</option>
+                  <option value="price-low">السعر: من الأقل للأعلى</option>
+                  <option value="price-high">السعر: من الأعلى للأقل</option>
                 </select>
               </div>
             </div>
@@ -107,32 +106,30 @@
         <!-- Product Cards Grid -->
         <div class="row g-4">
           <div class="col-xl-4 col-md-6" *ngFor="let item of filteredProducts">
-            <div class="card h-100 product-card border-0 shadow-sm">
+            <div class="card h-100 product-card border-0 shadow-sm rounded-4 overflow-hidden">
 
               <!-- Badge -->
-              <span *ngIf="item.badge" class="badge position-absolute top-0 start-0 m-3 z-1 px-2 py-1"
-                [ngClass]="item.badge === 'No Minimum' ? 'bg-success' : 'bg-primary'">
+              <span *ngIf="item.badge" class="badge position-absolute top-0 start-0 m-3 z-1 px-3 py-2 rounded-pill shadow-sm"
+                [ngClass]="item.badge.includes('مبيعاً') ? 'bg-danger' : 'bg-success'">
                 {{ item.badge }}
               </span>
 
               <!-- Image & Mock Preview Container -->
-              <div class="product-img-wrapper position-relative text-center p-4 bg-light rounded-top">
-                <div class="shirt-mockup" [style.background-color]="item.colors[item.selectedColorIndex].hex || '#FFFFFF'">
-                  <i class="bi bi-tskill shirt-icon"></i>
-                </div>
+              <div class="product-img-wrapper position-relative text-center p-4 bg-light rounded-top d-flex align-items-center justify-content-center" style="height: 230px;">
+                <img [src]="item.imageUrl || 'assets/images/Products/tshirt.png'" [alt]="item.name" class="img-fluid style-product-img" style="max-height: 180px; object-fit: contain;">
 
                 <!-- Hover Quick CTA -->
                 <div class="overlay-cta position-absolute bottom-0 start-0 end-0 p-3 text-center">
-                  <a [routerLink]="['/mainLayout/customizer', item.id]" class="btn btn-warning btn-sm w-100 fw-bold shadow">
-                    <i class="bi bi-palette-fill me-1"></i> Start Designing
+                  <a [routerLink]="['/customizer', item.id]" class="btn btn-warning btn-sm w-100 fw-bold shadow">
+                    <i class="bi bi-palette-fill me-1"></i> ابدأ التصميم الآن
                   </a>
                 </div>
               </div>
 
               <!-- Product Details -->
-              <div class="card-body d-flex flex-column p-3">
-                <div class="small text-muted mb-1">{{ item.categoryName }}</div>
-                <h6 class="card-title fw-bold mb-2 text-dark text-truncate">{{ item.name }}</h6>
+              <div class="card-body d-flex flex-column p-4">
+                <div class="small text-muted mb-1 fw-bold">{{ item.categoryName }}</div>
+                <h5 class="card-title fw-bold mb-2 text-dark text-truncate">{{ item.nameAr || item.name }}</h5>
 
                 <!-- Star Rating -->
                 <div class="d-flex align-items-center gap-1 mb-3">
@@ -149,12 +146,12 @@
 
                 <!-- Color Swatches -->
                 <div class="mb-3 mt-auto">
-                  <div class="small text-muted mb-1">Available Colors ({{ item.colors.length }}):</div>
+                  <div class="small text-muted mb-1">الألوان المتاحة ({{ item.colors.length }}):</div>
                   <div class="d-flex flex-wrap gap-1">
                     <button 
                       *ngFor="let col of item.colors; let idx = index"
                       type="button" 
-                      class="color-swatch-btn border"
+                      class="color-swatch-btn border rounded-circle shadow-sm"
                       [style.background-color]="col.hex"
                       [class.active]="item.selectedColorIndex === idx"
                       [title]="col.name"
@@ -164,13 +161,13 @@
                 </div>
 
                 <!-- Price & Action Footer -->
-                <div class="d-flex align-items-center justify-content-between pt-2 border-top">
+                <div class="d-flex align-items-center justify-content-between pt-3 border-top">
                   <div>
-                    <span class="small text-muted">As low as</span>
-                    <div class="fw-bold text-dark fs-5">${{ item.basePrice | number:'1.2-2' }} <span class="fs-6 fw-normal text-muted">/ item</span></div>
+                    <span class="small text-muted d-block">السعر للقطعة</span>
+                    <div class="fw-bold text-success fs-4">{{ item.basePrice }} ج.م</div>
                   </div>
-                  <a [routerLink]="['/mainLayout/customizer', item.id]" class="btn btn-outline-primary btn-sm fw-bold">
-                    Design <i class="bi bi-arrow-right ms-1"></i>
+                  <a [routerLink]="['/customizer', item.id]" class="btn btn-primary btn-sm fw-bold px-3 py-2 rounded-3">
+                    صمّم الآن <i class="bi bi-arrow-right ms-1"></i>
                   </a>
                 </div>
 
@@ -179,11 +176,11 @@
           </div>
 
           <div class="col-12" *ngIf="filteredProducts.length === 0">
-            <div class="text-center py-5 bg-white rounded-3 shadow-sm">
+            <div class="text-center py-5 bg-white rounded-4 shadow-sm border">
               <i class="bi bi-search fs-1 text-muted"></i>
-              <h5 class="fw-bold mt-3">No products match your filter</h5>
-              <p class="text-muted">Try adjusting your search query or adding a product to DB.</p>
-              <button class="btn btn-primary" (click)="seedSampleProductToBackend()">Add Product to .NET DB</button>
+              <h5 class="fw-bold mt-3">لا توجد منتجات تطابق البحث</h5>
+              <p class="text-muted">جرب البحث بكلمة أخرى أو إضافة منتج جديد للكتالوج.</p>
+              <button class="btn btn-primary fw-bold px-4" (click)="seedSampleProductToBackend()">إضافة منتج للكتالوج</button>
             </div>
           </div>
         </div>
@@ -192,5 +189,99 @@
 
     </div>
   </div>
+
+  <!-- HIGH-END BRAND FOOTER -->
+  <footer class="bg-dark text-white p-4 p-md-5 rounded-4 shadow-lg border border-secondary border-opacity-25 mt-5" style="background: linear-gradient(145deg, #18181b 0%, #09090b 100%);">
+    <div class="row g-4 mb-4 pb-4 border-bottom border-secondary border-opacity-25 dir-rtl text-end">
+      
+      <!-- Column 1: Company Overview & Social Media Links -->
+      <div class="col-lg-4 col-md-6">
+        <img src="assets/images/Logos/2_210X80-noBG.png" alt="Hebrak Logo" class="home-brand-logo mb-3" style="max-height: 55px;">
+        <p class="text-secondary small mb-4 lh-lg">
+          هبراك (HEBRAK) هي المنصة المصرية الأولى المتخصصة في تصميم وطباعة الأزياء والملابس المخصصة بأسلوب عصري عالي الجودة. نوفر لكم أفخر خامات القطن والفليس وتطريز الشعار بدقة فائقة.
+        </p>
+
+        <!-- Social Media Icons Grid -->
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <a href="https://facebook.com" target="_blank" class="btn btn-outline-light btn-sm rounded-circle d-flex align-items-center justify-content-center shadow-sm" style="width: 40px; height: 40px;" title="فيسبوك - Facebook">
+            <i class="bi bi-facebook fs-5 text-primary"></i>
+          </a>
+          <a href="https://instagram.com" target="_blank" class="btn btn-outline-light btn-sm rounded-circle d-flex align-items-center justify-content-center shadow-sm" style="width: 40px; height: 40px;" title="إنستجرام - Instagram">
+            <i class="bi bi-instagram fs-5 text-danger"></i>
+          </a>
+          <a href="https://wa.me/201012345678" target="_blank" class="btn btn-outline-light btn-sm rounded-circle d-flex align-items-center justify-content-center shadow-sm" style="width: 40px; height: 40px;" title="واتساب - WhatsApp">
+            <i class="bi bi-whatsapp fs-5 text-success"></i>
+          </a>
+          <a href="https://tiktok.com" target="_blank" class="btn btn-outline-light btn-sm rounded-circle d-flex align-items-center justify-content-center shadow-sm" style="width: 40px; height: 40px;" title="تيك توك - TikTok">
+            <i class="bi bi-tiktok fs-5 text-white"></i>
+          </a>
+          <a href="https://linkedin.com" target="_blank" class="btn btn-outline-light btn-sm rounded-circle d-flex align-items-center justify-content-center shadow-sm" style="width: 40px; height: 40px;" title="لينكد إن - LinkedIn">
+            <i class="bi bi-linkedin fs-5 text-info"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 2: Quick Links -->
+      <div class="col-lg-2 col-md-6">
+        <h6 class="fw-bold text-warning mb-3 text-uppercase tracking-wider">روابط سريعة</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2 small text-secondary">
+          <li><a [routerLink]="['/home']" class="text-secondary text-decoration-none hover-white"><i class="bi bi-house me-1"></i> الصفحة الرئيسية</a></li>
+          <li><a [routerLink]="['/catalog']" class="text-secondary text-decoration-none hover-white"><i class="bi bi-grid me-1"></i> كتالوج المنتجات</a></li>
+          <li><a [routerLink]="['/customizer']" class="text-secondary text-decoration-none hover-white"><i class="bi bi-palette me-1"></i> استوديو التصميم</a></li>
+          <li><a [routerLink]="['/about']" class="text-secondary text-decoration-none hover-white"><i class="bi bi-info-circle me-1"></i> عن هبراك</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Apparel Categories -->
+      <div class="col-lg-3 col-md-6">
+        <h6 class="fw-bold text-warning mb-3 text-uppercase tracking-wider">أقسام الملابس</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2 small text-secondary">
+          <li><a [routerLink]="['/customizer', 1]" class="text-secondary text-decoration-none"><i class="bi bi-tag me-1 text-warning"></i> تيشيرتات قطن سادة ومخصصة</a></li>
+          <li><a [routerLink]="['/customizer', 2]" class="text-secondary text-decoration-none"><i class="bi bi-tag me-1 text-warning"></i> هوديز وسويت شيرت فليس</a></li>
+          <li><a [routerLink]="['/customizer', 3]" class="text-secondary text-decoration-none"><i class="bi bi-tag me-1 text-warning"></i> كابات وقبعات مطرزة</a></li>
+          <li><a [routerLink]="['/catalog']" class="text-secondary text-decoration-none"><i class="bi bi-tag me-1 text-warning"></i> حقائب وإكسسوارات قماشية</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Contact Info & Address -->
+      <div class="col-lg-3 col-md-6">
+        <h6 class="fw-bold text-warning mb-3 text-uppercase tracking-wider">معلومات الشركة</h6>
+        <ul class="list-unstyled d-flex flex-column gap-3 small text-secondary m-0">
+          <li class="d-flex align-items-start gap-2">
+            <i class="bi bi-geo-alt-fill text-danger fs-5 mt-n1"></i>
+            <div>
+              <strong class="text-white d-block">عنوان المقر الرئيسي:</strong>
+              القاهرة، جمهورية مصر العربية - مدينة نصر، شارع مكرم عبيد، برج هبراك للأزياء.
+            </div>
+          </li>
+          <li class="d-flex align-items-center gap-2">
+            <i class="bi bi-telephone-fill text-success fs-5"></i>
+            <div>
+              <strong class="text-white d-block">رقم التليفون / واتساب:</strong>
+              +20 101 234 5678 / +20 122 987 6543
+            </div>
+          </li>
+          <li class="d-flex align-items-center gap-2">
+            <i class="bi bi-envelope-fill text-warning fs-5"></i>
+            <div>
+              <strong class="text-white d-block">البريد الإلكتروني الرسمي:</strong>
+              info&#64;hebrak.com / support&#64;hebrak.com
+            </div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom Copyright & Admin Access Bar -->
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 pt-2 dir-rtl text-end">
+      <p class="text-secondary small m-0">
+        © 2026 هبراك HEBRAK Studio. جميع الحقوق محفوظة. المنصة المصرية الأولى لتصميم الملابس المخصصة.
+      </p>
+      <a [routerLink]="['/mainLayout']" class="btn btn-outline-warning btn-sm fw-bold px-3 py-2 rounded-pill shadow-sm">
+        <i class="bi bi-speedometer2 me-1"></i> دخول لوحة التحكم والبرمجة
+      </a>
+    </div>
+  </footer>
 
 </div>

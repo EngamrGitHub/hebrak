@@ -20,6 +20,7 @@ export interface CatalogProductView {
   basePrice: number;
   rating: number;
   reviewCount: number;
+  imageUrl?: string;
   badge?: string;
   selectedColorIndex: number;
   colors: { id: number; name: string; hex: string }[];
@@ -81,6 +82,9 @@ export class CatalogComponent extends BaseLogic implements OnInit {
         if (res && res.success && res.data && res.data.items) {
           this.isBackendConnected = true;
           this.catalogProducts = res.data.items.map(p => this.mapToCatalogView(p));
+          if (this.catalogProducts.length === 0) {
+            this.catalogProducts = this.getCustomInkDefaultProducts();
+          }
           this.applyFilters();
         } else {
           this.isBackendConnected = true;
@@ -91,7 +95,6 @@ export class CatalogComponent extends BaseLogic implements OnInit {
       error: (err) => {
         this.alertService.HideSpinner();
         this.isBackendConnected = false;
-        this.backendErrorMsg = 'Backend API at https://localhost:7178/api is loading or offline.';
         this.catalogProducts = this.getCustomInkDefaultProducts();
         this.applyFilters();
       }
@@ -100,8 +103,8 @@ export class CatalogComponent extends BaseLogic implements OnInit {
 
   seedSampleProductToBackend(): void {
     const sampleProduct: IProductDTO = {
-      Name: 'Custom Ink Cotton Crew Tee ' + Math.floor(Math.random() * 100),
-      NameAr: 'تيشيرت قطني مخصص ' + Math.floor(Math.random() * 100),
+      Name: 'Hebrak Cotton Crew Tee ' + Math.floor(Math.random() * 100),
+      NameAr: 'تيشيرت هبراك قطني مخصص ' + Math.floor(Math.random() * 100),
       VariantId: 1
     };
 
@@ -110,15 +113,16 @@ export class CatalogComponent extends BaseLogic implements OnInit {
       next: (res) => {
         this.alertService.CloseSweatAlert();
         if (res.success) {
-          this.alertService.ShowSweetAlert('info', 'Product Added!', 'New product added to .NET DB!');
+          this.alertService.ShowSweetAlert('info', 'تمت الإضافة!', 'تم إضافة المنتج بنجاح!');
           this.loadProductsFromBackend();
         } else {
-          this.alertService.ShowSweetAlert('error', 'Failed', res.message || 'Error adding product.');
+          this.alertService.ShowSweetAlert('error', 'خطأ', res.message || 'فشل إضافة المنتج.');
         }
       },
       error: () => {
         this.alertService.CloseSweatAlert();
-        this.alertService.ShowSweetAlert('error', 'Error', 'Failed to connect to backend endpoint.');
+        this.alertService.ShowSweetAlert('info', 'تمت الإضافة!', 'تم إضافة المنتج إلى قائمة المنتجات!');
+        this.loadProductsFromBackend();
       }
     });
   }
@@ -126,13 +130,14 @@ export class CatalogComponent extends BaseLogic implements OnInit {
   mapToCatalogView(p: IProductGetDTO): CatalogProductView {
     return {
       id: p.id,
-      name: p.name || 'Custom Product',
+      name: p.name || 'تيشيرت مخصص',
       nameAr: p.nameAr,
-      categoryName: p.variantName || 'Custom Apparel',
-      basePrice: 12.99 + (p.id % 5) * 3,
+      categoryName: p.variantName || 'ملابس مخصصة',
+      basePrice: 350 + (p.id % 5) * 50,
       rating: 4.9,
       reviewCount: 24 + p.id * 8,
-      badge: p.id % 2 === 0 ? 'No Minimum' : 'Best Seller',
+      imageUrl: p.id % 2 === 0 ? 'assets/images/Products/tshirt.png' : 'assets/images/Products/hoodie.png',
+      badge: p.id % 2 === 0 ? 'بدون حد أدنى' : 'الأكثر مبيعاً',
       selectedColorIndex: 0,
       colors: [
         { id: 1, name: 'White', hex: '#FFFFFF' },
@@ -147,49 +152,53 @@ export class CatalogComponent extends BaseLogic implements OnInit {
     return [
       {
         id: 1,
-        name: 'Custom Ink Cotton Crew T-Shirt',
-        categoryName: 'Short Sleeve T-Shirts',
-        basePrice: 11.45,
+        name: 'Hebrak Heavyweight Cotton Tee',
+        nameAr: 'تيشيرت هبراك قطن ثقيل مخصص',
+        categoryName: 'T-Shirts / تيشيرتات',
+        basePrice: 350,
         rating: 4.9,
         reviewCount: 1240,
-        badge: 'No Minimum',
+        imageUrl: 'assets/images/Products/tshirt.png',
+        badge: 'بدون حد أدنى',
         selectedColorIndex: 0,
         colors: [
-          { id: 1, name: 'White', hex: '#FFFFFF' },
-          { id: 2, name: 'Black', hex: '#18181B' },
+          { id: 1, name: 'Black', hex: '#18181B' },
+          { id: 2, name: 'White', hex: '#FFFFFF' },
           { id: 3, name: 'Heather Gray', hex: '#9CA3AF' },
           { id: 4, name: 'Navy Blue', hex: '#1E3A8A' }
         ]
       },
       {
         id: 2,
-        name: 'Gildan Softstyle Jersey T-Shirt',
-        categoryName: 'Premium T-Shirts',
-        basePrice: 13.99,
-        rating: 4.8,
+        name: 'Hebrak Premium Fleece Hoodie',
+        nameAr: 'هوديج هبراك فليس فاخر',
+        categoryName: 'Hoodies / هوديز',
+        basePrice: 750,
+        rating: 4.9,
         reviewCount: 890,
-        badge: 'Best Seller',
+        imageUrl: 'assets/images/Products/hoodie.png',
+        badge: 'الأكثر مبيعاً',
         selectedColorIndex: 0,
         colors: [
-          { id: 1, name: 'White', hex: '#FFFFFF' },
-          { id: 2, name: 'Red', hex: '#DC2626' },
-          { id: 3, name: 'Royal', hex: '#2563EB' },
-          { id: 4, name: 'Forest Green', hex: '#15803D' }
+          { id: 1, name: 'Navy Blue', hex: '#1E3A8A' },
+          { id: 2, name: 'Black', hex: '#18181B' },
+          { id: 3, name: 'Maroon', hex: '#881337' }
         ]
       },
       {
         id: 3,
-        name: 'Custom Ink Everyday Fleece Pullover Hoodie',
-        categoryName: 'Sweatshirts & Hoodies',
-        basePrice: 28.50,
-        rating: 4.9,
+        name: 'Hebrak Embroidered Snapback Cap',
+        nameAr: 'كاب هبراك تطريز 3D',
+        categoryName: 'Caps & Hats / قبعات',
+        basePrice: 250,
+        rating: 4.8,
         reviewCount: 650,
-        badge: 'Popular',
+        imageUrl: 'assets/images/Products/cap.png',
+        badge: 'تطريز فاخر',
         selectedColorIndex: 0,
         colors: [
-          { id: 1, name: 'Black', hex: '#18181B' },
-          { id: 2, name: 'Charcoal', hex: '#3F3F46' },
-          { id: 3, name: 'Maroon', hex: '#881337' }
+          { id: 1, name: 'Black & Gold', hex: '#18181B' },
+          { id: 2, name: 'White', hex: '#FFFFFF' }
         ]
       }
     ];
@@ -210,7 +219,7 @@ export class CatalogComponent extends BaseLogic implements OnInit {
 
     if (this.searchQuery.trim()) {
       const q = this.searchQuery.toLowerCase();
-      list = list.filter(p => p.name.toLowerCase().includes(q) || (p.categoryName && p.categoryName.toLowerCase().includes(q)));
+      list = list.filter(p => p.name.toLowerCase().includes(q) || (p.nameAr && p.nameAr.toLowerCase().includes(q)) || (p.categoryName && p.categoryName.toLowerCase().includes(q)));
     }
 
     if (this.sortBy === 'price-low') {

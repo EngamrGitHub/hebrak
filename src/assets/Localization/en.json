@@ -11,6 +11,23 @@
     "variants": "Variants",
     "product":"Product",
     "products":"Products",
+    "orders": "Orders",
+    "colorOptions": "Color Options",
+    "sizeOptions": "Size Options",
+    "productColor": "Product Color",
+    "colorMedia": "Color Media",
+    "productVariant": "Product Variant",
+    "designZone": "Design Zone",
+    "aboutUs": "About Us",
+    "home": "Home",
+    "productCatalog": "Product Catalog",
+    "designStudio": "Design Studio",
+    "logout": "Logout",
+    "navigation": "Navigation",
+    "management": "Management",
+    "variantsAndZones": "Variants & Zones",
+    "adminPortal": "Admin Portal",
+    "mainSite": "Main Site",
 
 
     "add": "Add",
@@ -26,7 +43,7 @@
     "edit":"Edit",
     "save":"Save",
     "all": "All",
-     "search":"Search",
+    "search":"Search",
 
     
     "sucessOperation":"Success Operation",
@@ -47,19 +64,19 @@
     "info": "Info",
 
     
-    "networkError": "Network error. Please check your internet connection.",
+    "networkError": "Unable to connect to the backend server (API). Please ensure localhost:5299 is running.",
     "unauthorizedError": "User is not logged in.",
     "forbiddenError": "User is not allowed to access this resource.",
     "validationErrors": "Validation error occurred.",
-    "notFoundError": "The url is not found.",
+    "notFoundError": "The URL is not found.",
 
 
     "paginator": {
-    "itemsPerPage": "Items per page",
-    "nextPage": "Next page",
-    "previousPage": "Previous page",
-    "firstPage": "First page",
-    "lastPage": "Last page"
-  }
+        "itemsPerPage": "Items per page",
+        "nextPage": "Next page",
+        "previousPage": "Previous page",
+        "firstPage": "First page",
+        "lastPage": "Last page"
+    }
 
 }

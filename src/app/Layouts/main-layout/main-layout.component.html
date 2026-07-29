@@ -1,6 +1,4 @@
-
-
-<mat-sidenav-container class="layout-container"  [dir]="currentLanguage === 'ar' ? 'rtl' : 'ltr'">
+<mat-sidenav-container class="layout-container" [dir]="currentLanguage === 'ar' ? 'rtl' : 'ltr'">
 
   <mat-sidenav [mode]="isMobile ? 'over' : 'side'" [opened]="isMobile ? mobileOpened : desktopOpened">
     <app-side-bar></app-side-bar>
@@ -8,19 +6,36 @@
 
   <mat-sidenav-content>
 
-    <header class="layout-header d-flex align-items-center justify-content-between">
-      <div class="d-flex align-items-center gap-2">
-        <button mat-icon-button color="danger" (click)="toggleSidebar()">
+    <header class="layout-header d-flex align-items-center justify-content-between px-4 shadow-sm">
+      <div class="d-flex align-items-center gap-3">
+        <button mat-icon-button class="sidebar-toggle-btn" (click)="toggleSidebar()" title="Toggle Sidebar">
           <mat-icon>menu</mat-icon>
         </button>
 
-        <!-- <span class="fw-bold fs-4">Hebrak</span> -->
-        <img src="../../../assets/images/Logos/2_210X80-noBG.png" alt="Hebrak Logo" class="header-logo"/>      
+        <img src="assets/images/Logos/2_210X80-noBG.png" alt="Hebrak Logo" class="header-logo" />      
+        
+        <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 px-3 py-2 rounded-pill fw-semibold ms-2 d-none d-md-inline-block">
+          <i class="bi bi-shield-check me-1"></i> {{ 'adminPortal' | translate }}
+        </span>
       </div>
 
-      <button class="btn btn-outline-darks" (click)="toggleLanguage()">
-        {{ currentLanguage === 'ar' ? 'English': 'العربية' }}
-      </button>
+      <div class="d-flex align-items-center gap-3">
+        <a [routerLink]="['/']" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-2 fw-bold d-flex align-items-center gap-1 me-1">
+          <i class="bi bi-house-door"></i>
+          <span class="d-none d-sm-inline">{{ 'mainSite' | translate }}</span>
+        </a>
+
+        <button class="btn btn-sm btn-light border rounded-pill px-3 py-2 fw-semibold d-flex align-items-center gap-1" (click)="toggleLanguage()">
+          <i class="bi bi-translate text-primary"></i>
+          {{ currentLanguage === 'ar' ? 'English': 'العربية' }}
+        </button>
+
+        <div class="user-avatar-badge d-flex align-items-center gap-2 ps-2 border-start border-secondary border-opacity-25">
+          <div class="avatar-circle rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold shadow-sm">
+            H
+          </div>
+        </div>
+      </div>
 
     </header>
 

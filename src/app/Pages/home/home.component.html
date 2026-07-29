@@ -1,164 +1,353 @@
-<div class="home-hero-section position-relative text-white py-5 px-3 px-md-5 rounded-4 shadow-lg mb-5 overflow-hidden">
-  <div class="hero-bg-overlay position-absolute top-0 start-0 w-100 h-100"></div>
+<div class="home-wrapper">
 
-  <div class="row align-items-center position-relative z-1 py-4">
-    <div class="col-lg-7 mb-4 mb-lg-0">
-      <span class="badge bg-warning text-dark fw-bold px-3 py-2 text-uppercase mb-3 rounded-pill">
-        <i class="bi bi-stars me-1"></i> Custom Apparel Made Simple
-      </span>
+  <!-- STANDALONE HOME NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark py-3 px-3 px-md-5 rounded-4 shadow-lg mb-4 glass-navbar">
+    <div class="container-fluid px-0">
+      <a class="navbar-brand d-flex align-items-center gap-2" [routerLink]="['/']">
+        <img src="assets/images/Logos/2_210X80-noBG.png" alt="Hebrak Logo" class="home-brand-logo">
+      </a>
 
-      <h1 class="display-4 fw-extrabold mb-3 text-white">
-        Design Custom Apparel That Makes a Statement
-      </h1>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#homeNavbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-      <p class="fs-5 text-light opacity-90 mb-4 me-lg-4">
-        Create custom t-shirts, hoodies, and group gear in minutes. Free shipping, 100% satisfaction guaranteed, powered by Designy Studio.
+      <div class="collapse navbar-collapse" id="homeNavbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-1 ms-lg-4">
+          <li class="nav-item">
+            <a class="nav-link active fw-bold px-3 py-2 rounded-3" [routerLink]="['/']">
+              <i class="bi bi-house-door me-1"></i> {{ currentLanguage === 'ar' ? 'الرئيسية' : 'Home' }}
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-light fw-bold px-3 py-2 rounded-3" [routerLink]="['/catalog']">
+              <i class="bi bi-shop me-1 text-warning"></i> {{ currentLanguage === 'ar' ? 'الكتالوج' : 'Catalog' }}
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-light fw-bold px-3 py-2 rounded-3" [routerLink]="['/customizer']">
+              <i class="bi bi-palette me-1 text-info"></i> {{ currentLanguage === 'ar' ? 'استوديو التصميم' : 'Design Studio' }}
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-light fw-bold px-3 py-2 rounded-3" [routerLink]="['/about']">
+              <i class="bi bi-info-circle me-1"></i> {{ currentLanguage === 'ar' ? 'عن الشركة' : 'About' }}
+            </a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-3 ms-auto">
+          <button class="btn btn-outline-light btn-sm rounded-pill px-3 py-2 fw-semibold d-flex align-items-center gap-1" (click)="toggleLanguage()">
+            <i class="bi bi-translate text-warning"></i>
+            <span>{{ currentLanguage === 'ar' ? 'English' : 'العربية' }}</span>
+          </button>
+
+          <a [routerLink]="['/mainLayout']" class="btn btn-gradient-warning fw-bold px-4 py-2 rounded-pill shadow-lg d-flex align-items-center gap-2">
+            <i class="bi bi-speedometer2 fs-5"></i>
+            <span>{{ currentLanguage === 'ar' ? 'لوحة التحكم' : 'Dashboard' }}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <div class="home-hero-section position-relative text-white py-5 px-4 px-md-5 rounded-4 shadow-lg mb-5 overflow-hidden">
+    <div class="hero-bg-overlay position-absolute top-0 start-0 w-100 h-100"></div>
+
+    <div class="row align-items-center position-relative z-1 py-4">
+      <div class="col-lg-7 mb-4 mb-lg-0 text-start">
+        <span class="badge bg-warning text-dark fw-bold px-3 py-2 text-uppercase mb-3 rounded-pill shadow-sm">
+          <i class="bi bi-stars me-1"></i> Hebrak Custom Apparel & Print Studio
+        </span>
+
+        <h1 class="display-3 fw-extrabold mb-3 text-white hero-title">
+          {{ currentLanguage === 'ar' ? 'صمّم ملابسك المخصصة' : 'Design Custom Apparel' }} <br>
+          <span class="gradient-text">{{ currentLanguage === 'ar' ? 'بأعلى جودة واحترافية' : 'That Stands Out' }}</span>
+        </h1>
+
+        <p class="fs-5 text-light opacity-90 mb-4 me-lg-4 hero-subtitle">
+          {{ currentLanguage === 'ar' 
+            ? 'ابتكر تيشيرتات، هوديز، وقبعات مخصصة لعلامتك التجارية أو فريقك في دقائق معدودة مع معاينة فورية وطباعة فائقة الدقة.' 
+            : 'Create high-end custom t-shirts, hoodies, caps, and brand gear in minutes with full print control and instant live previews.' }}
+        </p>
+
+        <div class="d-flex flex-wrap gap-3 mb-4">
+          <a [routerLink]="['/catalog']" class="btn btn-gradient-warning btn-lg px-4 py-3 fw-bold rounded-3 shadow-lg">
+            <i class="bi bi-shop me-2 fs-5"></i> {{ currentLanguage === 'ar' ? 'تصفح الكتالوج والمنتجات' : 'Browse Catalog & Products' }}
+          </a>
+          <a [routerLink]="['/customizer']" class="btn btn-outline-info btn-lg px-4 py-3 fw-bold rounded-3 shadow">
+            <i class="bi bi-palette-fill me-2 fs-5"></i> {{ currentLanguage === 'ar' ? 'افتح استوديو التصميم' : 'Open Design Studio' }}
+          </a>
+          <a [routerLink]="['/mainLayout']" class="btn btn-outline-light btn-lg px-4 py-3 fw-bold rounded-3">
+            <i class="bi bi-speedometer2 me-2 fs-5"></i> {{ currentLanguage === 'ar' ? 'دخول لوحة التحكم الإدارية' : 'Admin Dashboard' }}
+          </a>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="d-flex flex-wrap gap-4 pt-3 border-top border-secondary border-opacity-50 text-light opacity-85 small fw-semibold">
+          <div><i class="bi bi-truck text-warning me-1 fs-5"></i> {{ currentLanguage === 'ar' ? 'شحن سريع ومجاني في مصر' : 'Free Fast Shipping in Egypt' }}</div>
+          <div><i class="bi bi-shield-check text-success me-1 fs-5"></i> {{ currentLanguage === 'ar' ? 'ضمان 100% للجودة والقطن' : '100% Cotton & Quality Guarantee' }}</div>
+          <div><i class="bi bi-lightning-charge text-info me-1 fs-5"></i> {{ currentLanguage === 'ar' ? 'تسليم خلال 3 أيام' : 'Rapid 3-Day Turnaround' }}</div>
+        </div>
+      </div>
+
+      <div class="col-lg-5 text-center">
+        <div class="hero-mockup-card glass-panel p-4 rounded-4 shadow-lg text-dark">
+          <div class="position-relative p-4 bg-dark bg-gradient text-white rounded-3 mb-3 border border-secondary border-opacity-25 shadow-inner">
+            <span class="badge bg-danger position-absolute top-0 end-0 m-3 fw-bold shadow-sm">Live Studio</span>
+            <div class="py-2 text-center">
+              <img src="assets/images/Products/tshirt.png" alt="Hebrak Custom T-Shirt" class="img-fluid style-hero-img animate-pulse" style="max-height: 200px; object-fit: contain;">
+              <h5 class="fw-bold mt-3 mb-1 text-white">Hebrak Custom Apparel</h5>
+              <span class="small text-light opacity-75">100% Premium Heavyweight Ring-Spun Cotton</span>
+            </div>
+            <!-- Interactive Color Swatches -->
+            <div class="d-flex justify-content-center gap-2 mt-3">
+              <span class="color-dot bg-dark border border-light active"></span>
+              <span class="color-dot bg-danger"></span>
+              <span class="color-dot bg-primary"></span>
+              <span class="color-dot bg-warning"></span>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="text-start">
+              <span class="small text-muted d-block">{{ currentLanguage === 'ar' ? 'يبدأ من' : 'Starting from' }}</span>
+              <span class="fs-4 fw-bold text-success">350 ج.م <small class="fs-6 text-muted">/ {{ currentLanguage === 'ar' ? 'قطعة' : 'item' }}</small></span>
+            </div>
+            <a [routerLink]="['/customizer', 1]" class="btn btn-primary btn-md fw-bold px-4 py-2 rounded-3 shadow">
+              {{ currentLanguage === 'ar' ? 'صمّم الآن' : 'Customize Now' }} <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS COUNTER -->
+  <div class="row g-3 mb-5 text-center">
+    <div class="col-md-3 col-6">
+      <div class="p-4 bg-white rounded-4 shadow-sm border h-100">
+        <h2 class="fw-extrabold text-primary mb-1 display-5">+150K</h2>
+        <span class="text-muted fw-semibold small">{{ currentLanguage === 'ar' ? 'ملابس مخصصة مطبوعة' : 'Printed Custom Apparel' }}</span>
+      </div>
+    </div>
+    <div class="col-md-3 col-6">
+      <div class="p-4 bg-white rounded-4 shadow-sm border h-100">
+        <h2 class="fw-extrabold text-warning mb-1 display-5">99.8%</h2>
+        <span class="text-muted fw-semibold small">{{ currentLanguage === 'ar' ? 'نسبة رضا العملاء' : 'Customer Satisfaction' }}</span>
+      </div>
+    </div>
+    <div class="col-md-3 col-6">
+      <div class="p-4 bg-white rounded-4 shadow-sm border h-100">
+        <h2 class="fw-extrabold text-success mb-1 display-5">3 {{ currentLanguage === 'ar' ? 'أيام' : 'Days' }}</h2>
+        <span class="text-muted fw-semibold small">{{ currentLanguage === 'ar' ? 'متوسط زمن التوصيل' : 'Average Shipping Speed' }}</span>
+      </div>
+    </div>
+    <div class="col-md-3 col-6">
+      <div class="p-4 bg-white rounded-4 shadow-sm border h-100">
+        <h2 class="fw-extrabold text-info mb-1 display-5">4.9 ★</h2>
+        <span class="text-muted fw-semibold small">{{ currentLanguage === 'ar' ? 'تقييم العملاء العام' : 'Overall Studio Rating' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURED APPAREL SHOWCASE GRID -->
+  <div class="container-fluid px-0 mb-5">
+    <div class="d-flex align-items-center justify-content-between mb-4">
+      <div>
+        <h2 class="fw-bold m-0 text-dark display-6">{{ currentLanguage === 'ar' ? 'المنتجات والأقسام الأكثر طلباً' : 'Popular Custom Products' }}</h2>
+        <p class="text-muted mb-0">{{ currentLanguage === 'ar' ? 'اختر المنتج المفضل وابدأ بتصميمه أونلاين بحرية كاملة' : 'Select top quality items and start designing instantly' }}</p>
+      </div>
+      <a [routerLink]="['/catalog']" class="btn btn-outline-primary fw-bold rounded-pill px-4">
+        {{ currentLanguage === 'ar' ? 'عرض الكتالوج الكامل' : 'View Full Catalog' }} <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="card card-hover border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+          <div class="p-4 text-center bg-primary bg-opacity-10 position-relative d-flex align-items-center justify-content-center" style="height: 220px;">
+            <span class="badge bg-primary position-absolute top-0 end-0 m-3">Popular</span>
+            <img src="assets/images/Products/tshirt.png" alt="Custom T-Shirts" class="img-fluid" style="max-height: 170px; object-fit: contain;">
+          </div>
+          <div class="card-body p-4 d-flex flex-column">
+            <h4 class="fw-bold mb-2">{{ currentLanguage === 'ar' ? 'تيشيرتات قطنية مخصصة' : 'Custom Cotton T-Shirts' }}</h4>
+            <p class="text-muted small mb-4">{{ currentLanguage === 'ar' ? 'تيشيرتات برقبة دائرية أو V خامات 100% قطن فاخر تناسب جميع الألوان.' : 'Short sleeve & long sleeve heavyweight tees with high print durability.' }}</p>
+            <div class="d-flex align-items-center justify-content-between mt-auto">
+              <span class="fw-bold text-success fs-5">350 ج.م <small class="fs-6 text-muted">/ {{ currentLanguage === 'ar' ? 'قطعة' : 'item' }}</small></span>
+              <a [routerLink]="['/customizer', 1]" class="btn btn-primary btn-sm fw-bold px-3 py-2 rounded-2">
+                {{ currentLanguage === 'ar' ? 'صمّم الآن' : 'Customize' }} <i class="bi bi-chevron-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card card-hover border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+          <div class="p-4 text-center bg-warning bg-opacity-10 position-relative d-flex align-items-center justify-content-center" style="height: 220px;">
+            <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-3">Trending</span>
+            <img src="assets/images/Products/hoodie.png" alt="Fleece Hoodies" class="img-fluid" style="max-height: 170px; object-fit: contain;">
+          </div>
+          <div class="card-body p-4 d-flex flex-column">
+            <h4 class="fw-bold mb-2">{{ currentLanguage === 'ar' ? 'هوديز وسويت شيرت فليس' : 'Fleece Hoodies & Sweats' }}</h4>
+            <p class="text-muted small mb-4">{{ currentLanguage === 'ar' ? 'هوديز دافئة خامة فليس ناعمة مع طباعة أو تطريز على الصدر والظهر والأكمام.' : 'Cozy fleece pullovers & crewnecks with front, back and sleeve printing.' }}</p>
+            <div class="d-flex align-items-center justify-content-between mt-auto">
+              <span class="fw-bold text-success fs-5">750 ج.م <small class="fs-6 text-muted">/ {{ currentLanguage === 'ar' ? 'قطعة' : 'item' }}</small></span>
+              <a [routerLink]="['/customizer', 2]" class="btn btn-warning btn-sm fw-bold px-3 py-2 rounded-2 text-dark">
+                {{ currentLanguage === 'ar' ? 'صمّم الآن' : 'Customize' }} <i class="bi bi-chevron-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card card-hover border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
+          <div class="p-4 text-center bg-success bg-opacity-10 position-relative d-flex align-items-center justify-content-center" style="height: 220px;">
+            <span class="badge bg-success position-absolute top-0 end-0 m-3">Embroidered</span>
+            <img src="assets/images/Products/cap.png" alt="Custom Caps" class="img-fluid" style="max-height: 170px; object-fit: contain;">
+          </div>
+          <div class="card-body p-4 d-flex flex-column">
+            <h4 class="fw-bold mb-2">{{ currentLanguage === 'ar' ? 'قبعات وكابات مطرزة' : 'Embroidered Caps & Hats' }}</h4>
+            <p class="text-muted small mb-4">{{ currentLanguage === 'ar' ? 'كابات سナップ باك وشبكية مع إمكانية التطريز البارز بشعارك الخاص.' : 'Snapbacks, dad hats, beanies & trucker caps with 3D embroidery.' }}</p>
+            <div class="d-flex align-items-center justify-content-between mt-auto">
+              <span class="fw-bold text-success fs-5">250 ج.م <small class="fs-6 text-muted">/ {{ currentLanguage === 'ar' ? 'قطعة' : 'item' }}</small></span>
+              <a [routerLink]="['/customizer', 3]" class="btn btn-success btn-sm fw-bold px-3 py-2 rounded-2">
+                {{ currentLanguage === 'ar' ? 'صمّم الآن' : 'Customize' }} <i class="bi bi-chevron-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS STEP BY STEP -->
+  <div class="bg-white p-5 rounded-4 shadow-sm mb-5 text-center border">
+    <h2 class="fw-bold mb-2 display-6">{{ currentLanguage === 'ar' ? 'كيف يعمل استوديو هبراك؟' : 'How Hebrak Studio Works' }}</h2>
+    <p class="text-muted mb-5 fs-5">{{ currentLanguage === 'ar' ? 'صمم ملابسك في 3 خطوات بسيطة وسريعة' : 'Create your custom gear in 3 easy steps' }}</p>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="step-card p-4 rounded-4 border bg-light h-100">
+          <div class="step-num rounded-circle bg-primary text-white fw-bold mx-auto mb-3 d-flex align-items-center justify-content-center shadow" style="width: 58px; height: 58px; font-size: 1.5rem;">1</div>
+          <h5 class="fw-bold fs-4 mb-2">{{ currentLanguage === 'ar' ? '1. اختر الملابس' : '1. Pick Your Apparel' }}</h5>
+          <p class="text-muted small m-0">{{ currentLanguage === 'ar' ? 'اختر الموديل والمقاسات والألوان المناسبة من بين مئات الخيارات.' : 'Select from hundreds of t-shirts, hoodies, caps in all sizes & colors.' }}</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="step-card p-4 rounded-4 border bg-light h-100">
+          <div class="step-num rounded-circle bg-warning text-dark fw-bold mx-auto mb-3 d-flex align-items-center justify-content-center shadow" style="width: 58px; height: 58px; font-size: 1.5rem;">2</div>
+          <h5 class="fw-bold fs-4 mb-2">{{ currentLanguage === 'ar' ? '2. صمّم أونلاين' : '2. Design Online' }}</h5>
+          <p class="text-muted small m-0">{{ currentLanguage === 'ar' ? 'أضف نصوصك، شعاراتك، وصورك في استوديو التصميم بكل سهولة.' : 'Use our Design Studio canvas to add custom text, fonts, & logos.' }}</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="step-card p-4 rounded-4 border bg-light h-100">
+          <div class="step-num rounded-circle bg-success text-white fw-bold mx-auto mb-3 d-flex align-items-center justify-content-center shadow" style="width: 58px; height: 58px; font-size: 1.5rem;">3</div>
+          <h5 class="fw-bold fs-4 mb-2">{{ currentLanguage === 'ar' ? '3. استلم شحنتك' : '3. Fast Delivery' }}</h5>
+          <p class="text-muted small m-0">{{ currentLanguage === 'ar' ? 'نقوم بمراجعة دقة الطباعة وشحن المنتج فوراً حتى باب بيتك.' : 'We review print accuracy and deliver directly to your door.' }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIGH-END BRAND FOOTER -->
+  <footer class="bg-dark text-white p-4 p-md-5 rounded-4 shadow-lg border border-secondary border-opacity-25" style="background: linear-gradient(145deg, #18181b 0%, #09090b 100%);">
+    <div class="row g-4 mb-4 pb-4 border-bottom border-secondary border-opacity-25 dir-rtl text-end">
+      
+      <!-- Column 1: Company Overview & Social Media Links -->
+      <div class="col-lg-4 col-md-6">
+        <img src="assets/images/Logos/2_210X80-noBG.png" alt="Hebrak Logo" class="home-brand-logo mb-3" style="max-height: 55px;">
+        <p class="text-secondary small mb-4 lh-lg">
+          {{ currentLanguage === 'ar' 
+            ? 'هبراك (HEBRAK) هي المنصة المصرية الأولى المتخصصة في تصميم وطباعة الأزياء والملابس المخصصة بأسلوب عصري عالي الجودة. نوفر لكم أفخر خامات القطن والفليس وتطريز الشعار بدقة فائقة.' 
+            : 'Hebrak is Egypt’s premier custom apparel platform. We combine top-tier cotton fabrics with cutting-edge printing & 3D embroidery technologies.' }}
+        </p>
+
+        <!-- Social Media Icons Grid -->
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <a href="https://facebook.com" target="_blank" class="btn btn-outline-light btn-sm rounded-circle d-flex align-items-center justify-content-center shadow-sm" style="width: 40px; height: 40px;" title="فيسبوك - Facebook">
+            <i class="bi bi-facebook fs-5 text-primary"></i>
+          </a>
+          <a href="https://instagram.com" target="_blank" class="btn btn-outline-light btn-sm rounded-circle d-flex align-items-center justify-content-center shadow-sm" style="width: 40px; height: 40px;" title="إنستجرام - Instagram">
+            <i class="bi bi-instagram fs-5 text-danger"></i>
+          </a>
+          <a href="https://wa.me/201012345678" target="_blank" class="btn btn-outline-light btn-sm rounded-circle d-flex align-items-center justify-content-center shadow-sm" style="width: 40px; height: 40px;" title="واتساب - WhatsApp">
+            <i class="bi bi-whatsapp fs-5 text-success"></i>
+          </a>
+          <a href="https://tiktok.com" target="_blank" class="btn btn-outline-light btn-sm rounded-circle d-flex align-items-center justify-content-center shadow-sm" style="width: 40px; height: 40px;" title="تيك توك - TikTok">
+            <i class="bi bi-tiktok fs-5 text-white"></i>
+          </a>
+          <a href="https://linkedin.com" target="_blank" class="btn btn-outline-light btn-sm rounded-circle d-flex align-items-center justify-content-center shadow-sm" style="width: 40px; height: 40px;" title="لينكد إن - LinkedIn">
+            <i class="bi bi-linkedin fs-5 text-info"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 2: Quick Links -->
+      <div class="col-lg-2 col-md-6">
+        <h6 class="fw-bold text-warning mb-3 text-uppercase tracking-wider">{{ currentLanguage === 'ar' ? 'روابط سريعة' : 'Quick Links' }}</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2 small text-secondary">
+          <li><a [routerLink]="['/home']" class="text-secondary text-decoration-none hover-white"><i class="bi bi-house me-1"></i> {{ currentLanguage === 'ar' ? 'الصفحة الرئيسية' : 'Home' }}</a></li>
+          <li><a [routerLink]="['/catalog']" class="text-secondary text-decoration-none hover-white"><i class="bi bi-grid me-1"></i> {{ currentLanguage === 'ar' ? 'كتالوج المنتجات' : 'Products Catalog' }}</a></li>
+          <li><a [routerLink]="['/customizer']" class="text-secondary text-decoration-none hover-white"><i class="bi bi-palette me-1"></i> {{ currentLanguage === 'ar' ? 'استوديو التصميم' : 'Design Studio' }}</a></li>
+          <li><a [routerLink]="['/about']" class="text-secondary text-decoration-none hover-white"><i class="bi bi-info-circle me-1"></i> {{ currentLanguage === 'ar' ? 'عن هبراك' : 'About Us' }}</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Apparel Categories -->
+      <div class="col-lg-3 col-md-6">
+        <h6 class="fw-bold text-warning mb-3 text-uppercase tracking-wider">{{ currentLanguage === 'ar' ? 'أقسام الملابس' : 'Apparel Categories' }}</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2 small text-secondary">
+          <li><a [routerLink]="['/customizer', 1]" class="text-secondary text-decoration-none"><i class="bi bi-tag me-1 text-warning"></i> {{ currentLanguage === 'ar' ? 'تيشيرتات قطن سادة ومخصصة' : 'Custom Cotton Tees' }}</a></li>
+          <li><a [routerLink]="['/customizer', 2]" class="text-secondary text-decoration-none"><i class="bi bi-tag me-1 text-warning"></i> {{ currentLanguage === 'ar' ? 'هوديز وسويت شيرت فليس' : 'Fleece Hoodies' }}</a></li>
+          <li><a [routerLink]="['/customizer', 3]" class="text-secondary text-decoration-none"><i class="bi bi-tag me-1 text-warning"></i> {{ currentLanguage === 'ar' ? 'كابات وقبعات مطرزة' : 'Embroidered Caps' }}</a></li>
+          <li><a [routerLink]="['/catalog']" class="text-secondary text-decoration-none"><i class="bi bi-tag me-1 text-warning"></i> {{ currentLanguage === 'ar' ? 'حقائب وإكسسوارات قماشية' : 'Custom Tote Bags' }}</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Contact Info & Address -->
+      <div class="col-lg-3 col-md-6">
+        <h6 class="fw-bold text-warning mb-3 text-uppercase tracking-wider">{{ currentLanguage === 'ar' ? 'معلومات الشركة' : 'Company Info' }}</h6>
+        <ul class="list-unstyled d-flex flex-column gap-3 small text-secondary m-0">
+          <li class="d-flex align-items-start gap-2">
+            <i class="bi bi-geo-alt-fill text-danger fs-5 mt-n1"></i>
+            <div>
+              <strong class="text-white d-block">{{ currentLanguage === 'ar' ? 'عنوان المقر الرئيسي:' : 'Headquarters:' }}</strong>
+              القاهرة، جمهورية مصر العربية - مدينة نصر، شارع مكرم عبيد، برج هبراك للأزياء.
+            </div>
+          </li>
+          <li class="d-flex align-items-center gap-2">
+            <i class="bi bi-telephone-fill text-success fs-5"></i>
+            <div>
+              <strong class="text-white d-block">{{ currentLanguage === 'ar' ? 'رقم التليفون / واتساب:' : 'Phone / WhatsApp:' }}</strong>
+              +20 101 234 5678 / +20 122 987 6543
+            </div>
+          </li>
+          <li class="d-flex align-items-center gap-2">
+            <i class="bi bi-envelope-fill text-warning fs-5"></i>
+            <div>
+              <strong class="text-white d-block">{{ currentLanguage === 'ar' ? 'البريد الإلكتروني الرسمي:' : 'Email Address:' }}</strong>
+              info&#64;hebrak.com / support&#64;hebrak.com
+            </div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom Copyright & Admin Access Bar -->
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 pt-2 dir-rtl text-end">
+      <p class="text-secondary small m-0">
+        © 2026 هبراك HEBRAK Studio. جميع الحقوق محفوظة. المنصة المصرية الأولى لتصميم الملابس المخصصة.
       </p>
-
-      <div class="d-flex flex-wrap gap-3 mb-4">
-        <a [routerLink]="['/mainLayout', 'catalog']" class="btn btn-gradient-warning btn-lg px-4 py-3 fw-bold rounded-3 shadow">
-          <i class="bi bi-shop me-2"></i> Browse Apparel Catalog
-        </a>
-        <a [routerLink]="['/mainLayout', 'customizer']" class="btn btn-outline-light btn-lg px-4 py-3 fw-bold rounded-3">
-          <i class="bi bi-palette-fill me-2"></i> Open Design Studio
-        </a>
-      </div>
-
-      <!-- Trust Badges -->
-      <div class="d-flex flex-wrap gap-4 pt-3 border-top border-secondary border-opacity-50 text-light opacity-85 small fw-semibold">
-        <div><i class="bi bi-truck text-warning me-1 fs-5"></i> Free Fast Shipping</div>
-        <div><i class="bi bi-shield-check text-success me-1 fs-5"></i> 100% Guarantee</div>
-        <div><i class="bi bi-lightning-charge text-info me-1 fs-5"></i> Fast 3-Day Turnaround</div>
-      </div>
+      <a [routerLink]="['/mainLayout']" class="btn btn-outline-warning btn-sm fw-bold px-3 py-2 rounded-pill shadow-sm">
+        <i class="bi bi-speedometer2 me-1"></i> {{ currentLanguage === 'ar' ? 'دخول لوحة التحكم والبرمجة' : 'Access Admin Dashboard' }}
+      </a>
     </div>
+  </footer>
 
-    <div class="col-lg-5 text-center">
-      <div class="hero-mockup-card glass-panel p-4 rounded-4 shadow-lg text-dark">
-        <div class="position-relative p-4 bg-light rounded-3 mb-3">
-          <span class="badge bg-danger position-absolute top-0 end-0 m-3 fw-bold">Live Preview</span>
-          <div class="py-4 text-center">
-            <i class="bi bi-tskill text-primary display-1"></i>
-            <h5 class="fw-bold mt-2 mb-0">CustomInk Inspired Tee</h5>
-            <span class="small text-muted">100% Heavyweight Ring-Spun Cotton</span>
-          </div>
-        </div>
-        <div class="d-flex justify-content-between align-items-center">
-          <div>
-            <span class="small text-muted d-block text-start">Starting at</span>
-            <span class="fs-4 fw-bold text-success">$11.45 <small class="fs-6 text-muted">/ item</small></span>
-          </div>
-          <a [routerLink]="['/mainLayout', 'customizer', 1]" class="btn btn-primary btn-sm fw-bold px-3 py-2 rounded-2">
-            Customize Now <i class="bi bi-arrow-right ms-1"></i>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- CATEGORY HIGHLIGHTS -->
-<div class="container-fluid px-0 mb-5">
-  <div class="d-flex align-items-center justify-content-between mb-4">
-    <div>
-      <h2 class="fw-bold m-0 text-dark">Popular Custom Apparel Categories</h2>
-      <p class="text-muted mb-0">Choose from top quality brands and style options</p>
-    </div>
-    <a [routerLink]="['/mainLayout', 'catalog']" class="btn btn-outline-primary btn-sm fw-bold">
-      View All Catalog <i class="bi bi-arrow-right ms-1"></i>
-    </a>
-  </div>
-
-  <div class="row g-4">
-    <div class="col-md-6 col-lg-3">
-      <div class="card card-hover border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
-        <div class="p-4 text-center bg-primary bg-opacity-10">
-          <i class="bi bi-tskill display-3 text-primary"></i>
-        </div>
-        <div class="card-body p-4 d-flex flex-column">
-          <h5 class="fw-bold">Custom T-Shirts</h5>
-          <p class="text-muted small">Short sleeve, long sleeve, crew neck & v-neck tees.</p>
-          <a [routerLink]="['/mainLayout', 'catalog']" class="mt-auto fw-bold text-primary text-decoration-none">
-            Browse T-Shirts <i class="bi bi-chevron-right ms-1"></i>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-md-6 col-lg-3">
-      <div class="card card-hover border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
-        <div class="p-4 text-center bg-warning bg-opacity-10">
-          <i class="bi bi-person-fill-gear display-3 text-warning"></i>
-        </div>
-        <div class="card-body p-4 d-flex flex-column">
-          <h5 class="fw-bold">Hoodies & Sweatshirts</h5>
-          <p class="text-muted small">Cozy fleece pullovers, zip-ups & crewneck sweaters.</p>
-          <a [routerLink]="['/mainLayout', 'catalog']" class="mt-auto fw-bold text-warning text-decoration-none">
-            Browse Hoodies <i class="bi bi-chevron-right ms-1"></i>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-md-6 col-lg-3">
-      <div class="card card-hover border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
-        <div class="p-4 text-center bg-success bg-opacity-10">
-          <i class="bi bi-badge-ad display-3 text-success"></i>
-        </div>
-        <div class="card-body p-4 d-flex flex-column">
-          <h5 class="fw-bold">Caps & Embroidered Hats</h5>
-          <p class="text-muted small">Snapbacks, dad hats, beanies & trucker caps.</p>
-          <a [routerLink]="['/mainLayout', 'catalog']" class="mt-auto fw-bold text-success text-decoration-none">
-            Browse Hats <i class="bi bi-chevron-right ms-1"></i>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-md-6 col-lg-3">
-      <div class="card card-hover border-0 shadow-sm rounded-4 overflow-hidden h-100 bg-white">
-        <div class="p-4 text-center bg-info bg-opacity-10">
-          <i class="bi bi-bag-heart display-3 text-info"></i>
-        </div>
-        <div class="card-body p-4 d-flex flex-column">
-          <h5 class="fw-bold">Bags & Accessories</h5>
-          <p class="text-muted small">Custom tote bags, backpacks, drinkware & accessories.</p>
-          <a [routerLink]="['/mainLayout', 'catalog']" class="mt-auto fw-bold text-info text-decoration-none">
-            Browse Bags <i class="bi bi-chevron-right ms-1"></i>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- HOW IT WORKS STEP BY STEP -->
-<div class="bg-white p-5 rounded-4 shadow-sm mb-5 text-center">
-  <h2 class="fw-bold mb-2">How Custom Ink & Designy Works</h2>
-  <p class="text-muted mb-5">Create your custom gear in 3 easy steps</p>
-
-  <div class="row g-4">
-    <div class="col-md-4">
-      <div class="step-card p-4">
-        <div class="step-num rounded-circle bg-primary text-white fw-bold mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; font-size: 1.25rem;">1</div>
-        <h5 class="fw-bold">Pick Your Apparel</h5>
-        <p class="text-muted small">Select from hundreds of t-shirts, hoodies, caps, and promotional items in all sizes & colors.</p>
-      </div>
-    </div>
-
-    <div class="col-md-4">
-      <div class="step-card p-4">
-        <div class="step-num rounded-circle bg-warning text-dark fw-bold mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; font-size: 1.25rem;">2</div>
-        <h5 class="fw-bold">Design Online</h5>
-        <p class="text-muted small">Use our Design Studio canvas to add custom text, fonts, logos, and printable zones (Front, Back, Sleeves).</p>
-      </div>
-    </div>
-
-    <div class="col-md-4">
-      <div class="step-card p-4">
-        <div class="step-num rounded-circle bg-success text-white fw-bold mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; font-size: 1.25rem;">3</div>
-        <h5 class="fw-bold">Fast Delivery</h5>
-        <p class="text-muted small">We review every design for print accuracy and deliver right to your door with guaranteed timing.</p>
-      </div>
-    </div>
-  </div>
 </div>

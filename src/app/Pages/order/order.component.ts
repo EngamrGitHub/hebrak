@@ -59,18 +59,28 @@ export class OrderComponent extends BaseLogic implements OnInit {
     this.GetPagedList();
   }
 
+  selectedOrderDetails: any = null;
+
+  viewDetails(order: any): void {
+    this.selectedOrderDetails = order;
+  }
+
+  closeDetails(): void {
+    this.selectedOrderDetails = null;
+  }
+
   deleteItem(id: number): void {
-    this.alertService.ShowSweetAlert('question', 'Delete', 'Are you sure you want to cancel/delete this order?', true).then(result => {
+    this.alertService.ShowSweetAlert('question', 'حذف الطلب', 'هل أنت تأكد من رغبتك في إغلاق أو حذف هذا الطلب؟', true).then(result => {
       if (result.isConfirmed) {
         this.alertService.ShowLoadingOfSweatAlert();
         this.orderService.Delete(id).subscribe({
           next: (res) => {
             this.alertService.CloseSweatAlert();
             if (res.success) {
-              this.alertService.ShowSweetAlert('info', 'Deleted', 'Order deleted successfully');
+              this.alertService.ShowSweetAlert('info', 'تم الحذف', 'تم حذف الطلب بنجاح');
               this.GetPagedList();
             } else {
-              this.alertService.ShowSweetAlert('error', 'Error', res.message || 'Failed to delete');
+              this.alertService.ShowSweetAlert('error', 'خطأ', res.message || 'فشل عملية الحذف');
             }
           }
         });
